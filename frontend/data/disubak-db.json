@@ -2,25 +2,25 @@
   "admins": [
     {
       "id": "adm-001",
-      "fullName": "Ir. Hendra Wijaya (Admin Utama)",
-      "email": "admin@disubak.id",
+      "fullName": "Super Admin Disubak",
+      "email": "superadmin@disubak.id",
       "role": "super_admin",
       "isActive": true,
-      "passwordHash": "6ad136c68785556c9578a28fe6c164fe1de0d523b5cafb1673f4155c1e35d64d85f25ce2e55ac83801d6ca3f3c4f47757363f86b30168c9e1c4f5e23a78df41f",
-      "salt": "b803765db40b1155211ead46d930f303",
-      "lastLoginAt": "2026-11-09T01:30:27.251Z",
-      "createdAt": "2026-01-10T08:00:00.000Z"
+      "passwordHash": "37225c69ca451320a3fb14258d52289f4377d255d1351ecc7a68bcd15791165b23c05bead679c5a757193b2f0a158516fa3e12a353cdfaefe8d470fb0c1229a2",
+      "salt": "86f3cf8b9bfdd1c7d1ab0ba54bf70824",
+      "lastLoginAt": null,
+      "createdAt": "2026-11-30T00:00:00.000Z"
     },
     {
       "id": "adm-002",
-      "fullName": "Rizky Pratama (Koordinator Pilot Drone)",
-      "email": "operasional@disubak.id",
+      "fullName": "Admin Operasional Disubak",
+      "email": "admin@disubak.id",
       "role": "operational_admin",
       "isActive": true,
-      "passwordHash": "159b586bee05e529392604b84949522b39a14ea6c4f322cc9c69f41d2f7cc01a66e32011e6384caa8a48362657c9f4957ff926122fc7e0cfbfae332bec4fbf94",
-      "salt": "79e3f2da4e72d5b00179fdf7e1b77140",
+      "passwordHash": "ede4386f8a92c103b7ad253dbaeab76de966cf89bc93d6ed5e9ccfffc6a41927236b413faac136addd3bdb886b8b3e2213d00eaf4f052edc6f0997a9370d3e61",
+      "salt": "e1639a1415c8da7a5475ec456a2d6459",
       "lastLoginAt": null,
-      "createdAt": "2026-02-14T09:30:00.000Z"
+      "createdAt": "2026-11-30T00:00:00.000Z"
     }
   ],
   "orders": [

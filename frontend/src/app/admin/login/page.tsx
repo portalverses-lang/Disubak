@@ -3,14 +3,14 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Lock, Mail, AlertCircle, Loader2, ArrowLeft, KeyRound } from 'lucide-react';
+import { Lock, Mail, AlertCircle, Loader2, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { sanitizeClientText, secureFetch } from '@/utils/security';
 import DisubakLogo from '@/components/brand/DisubakLogo';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@disubak.id');
-  const [password, setPassword] = useState('AdminDisubak2026!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-4" autoComplete="on">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Email Admin
@@ -87,9 +87,10 @@ export default function AdminLoginPage() {
                 <input
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@disubak.id"
+                  placeholder="nama@disubak.id"
                   className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-50/70 focus:bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
@@ -104,9 +105,10 @@ export default function AdminLoginPage() {
                 <input
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
+                  placeholder="Masukkan password Anda"
                   className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-50/70 focus:bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
@@ -128,18 +130,10 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          {/* Info Akun Default untuk Pengujian */}
-          <div className="mt-6 rounded-2xl bg-emerald-50/70 border border-emerald-100 p-4 text-xs text-slate-600 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-emerald-700 font-bold mb-1">
-              <KeyRound className="w-3.5 h-3.5" />
-              <span>Kredensial Admin Utama (Default):</span>
-            </div>
-            <p>
-              Email: <code className="text-slate-900 font-semibold font-mono">admin@disubak.id</code>
-            </p>
-            <p>
-              Password: <code className="text-slate-900 font-semibold font-mono">AdminDisubak2026!</code>
-            </p>
+          {/* Catatan Keamanan Resmi */}
+          <div className="mt-6 pt-5 border-t border-emerald-100 flex items-center gap-2 text-xs text-slate-500">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Akses terbatas khusus pengelola resmi Disubak.</span>
           </div>
         </div>
       </div>

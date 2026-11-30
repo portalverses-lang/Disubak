@@ -75,9 +75,7 @@ npm install
 npm run dev
 ```
 - **Landing Page Pelanggan**: `http://localhost:3000`
-- **Halaman Login Admin**: `http://localhost:3000/admin/login`
-  - **Email Default**: `admin@disubak.id`
-  - **Password Default**: `AdminDisubak2026!`
+- **Halaman Login Admin**: `http://localhost:3000/admin/login` (gunakan akun resmi Super Admin atau Admin Operasional)
 
 ### B. Menjalankan Dedicated Backend (Node.js + Express + PostgreSQL)
 1. Jalankan skrip SQL di PostgreSQL:

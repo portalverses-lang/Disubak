@@ -220,32 +220,32 @@ export function readDb(): DatabaseSchema {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(DB_FILE)) {
-    const superPass = hashPassword('AdminDisubak2026!');
-    const opsPass = hashPassword('OpsDisubak2026!');
+    const superPass = hashPassword('Dsb#Super2026!K9x');
+    const opsPass = hashPassword('Dsb#Ops2026!M4p');
 
     const initialData: DatabaseSchema = {
       admins: [
         {
           id: 'adm-001',
-          fullName: 'Ir. Hendra Wijaya (Admin Utama)',
-          email: 'admin@disubak.id',
+          fullName: 'Super Admin Disubak',
+          email: 'superadmin@disubak.id',
           role: 'super_admin',
           isActive: true,
           passwordHash: superPass.hash,
           salt: superPass.salt,
-          lastLoginAt: new Date().toISOString(),
-          createdAt: '2026-01-10T08:00:00.000Z',
+          lastLoginAt: null,
+          createdAt: '2026-11-30T00:00:00.000Z',
         },
         {
           id: 'adm-002',
-          fullName: 'Rizky Pratama (Koordinator Pilot Drone)',
-          email: 'operasional@disubak.id',
+          fullName: 'Admin Operasional Disubak',
+          email: 'admin@disubak.id',
           role: 'operational_admin',
           isActive: true,
           passwordHash: opsPass.hash,
           salt: opsPass.salt,
           lastLoginAt: null,
-          createdAt: '2026-02-14T09:30:00.000Z',
+          createdAt: '2026-11-30T00:00:00.000Z',
         },
       ],
       orders: [

@@ -15,15 +15,15 @@ async function seedDatabase() {
     await client.query(schemaSql);
     console.log('✅ Skema tabel PostgreSQL berhasil dibuat/diverifikasi.');
 
-    // 2. Seed Akun Admin Utama (Super Admin) & Admin Operasional
-    const superAdminHash = await bcrypt.hash('AdminDisubak2026!', 12);
-    const opsAdminHash = await bcrypt.hash('OpsDisubak2026!', 12);
+    // 2. Seed Akun Super Admin & Admin Operasional Resmi
+    const superAdminHash = await bcrypt.hash('Dsb#Super2026!K9x', 12);
+    const opsAdminHash = await bcrypt.hash('Dsb#Ops2026!M4p', 12);
 
     await client.query(
       `INSERT INTO admins (full_name, email, password_hash, role, is_active)
        VALUES
-         ('Ir. Hendra Wijaya (Admin Utama)', 'admin@disubak.id', $1, 'super_admin', TRUE),
-         ('Rizky Pratama (Koordinator Pilot Drone)', 'operasional@disubak.id', $2, 'operational_admin', TRUE)
+         ('Super Admin Disubak', 'superadmin@disubak.id', $1, 'super_admin', TRUE),
+         ('Admin Operasional Disubak', 'admin@disubak.id', $2, 'operational_admin', TRUE)
        ON CONFLICT (email) DO NOTHING`,
       [superAdminHash, opsAdminHash]
     );
