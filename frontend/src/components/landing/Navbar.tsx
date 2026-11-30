@@ -7,7 +7,6 @@ import {
   Menu,
   X,
   ShieldCheck,
-  Sparkles,
   Package,
   Home,
   Award,
@@ -99,9 +98,8 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenBookingModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 hover:shadow-lg hover:shadow-emerald-600/30 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 hover:shadow-lg hover:shadow-emerald-600/30 transition-all transform hover:-translate-y-0.5 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4" />
             Pesan Sekarang
           </button>
         </div>
