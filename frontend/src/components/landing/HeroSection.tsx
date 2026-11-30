@@ -45,16 +45,17 @@ export default function HeroSection({ onOpenBookingModal }: HeroSectionProps) {
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.12]">
             Revolusi Pertanian Modern dengan{' '}
             <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 bg-clip-text text-transparent">
-              Drone Penyemprot Lahan
+              Drone Penyemprot
             </span>{' '}
-            Berpresisi Tinggi
+            Lahan Berpresisi Tinggi
           </h1>
 
           {/* Subheadline */}
           <p className="mt-5 text-base sm:text-lg text-slate-700 max-w-3xl mx-auto leading-relaxed font-normal">
             Semprot pupuk cair dan pestisida secara merata ke seluruh sudut lahan dalam hitungan menit.
-            Lebih hemat biaya, nihil paparan bahan kimia bagi petani, dan dilengkapi program{' '}
-            <span className="text-emerald-700 font-semibold underline decoration-emerald-500/60 underline-offset-4">
+            Lebih hemat biaya, nihil paparan bahan kimia bagi petani, dan dilengkapi program
+            <br />
+            <span className="text-emerald-700 font-semibold underline decoration-emerald-500/60 underline-offset-4 whitespace-nowrap">
               Bayar Setelah Panen
             </span>
             .
