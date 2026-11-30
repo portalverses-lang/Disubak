@@ -3,7 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ShieldCheck, Sparkles, Package } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ShieldCheck,
+  Sparkles,
+  Package,
+  Home,
+  Award,
+  ClipboardList,
+} from 'lucide-react';
 import DisubakLogo from '@/components/brand/DisubakLogo';
 
 interface NavbarProps {
@@ -41,13 +50,14 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-semibold text-slate-700">
           <Link
             href="/"
-            className={`transition-colors ${
-              isHome ? 'text-emerald-600' : 'hover:text-emerald-600'
+            className={`inline-flex items-center gap-1.5 transition-colors ${
+              isHome ? 'text-emerald-600 font-bold' : 'hover:text-emerald-600'
             }`}
           >
+            <Home className="w-4 h-4 text-emerald-600" />
             Beranda
           </Link>
           <Link
@@ -61,10 +71,18 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
             <Package className="w-4 h-4 text-emerald-600" />
             Produk
           </Link>
-          <a href="/#keunggulan" className="hover:text-emerald-600 transition-colors">
+          <a
+            href="/#keunggulan"
+            className="inline-flex items-center gap-1.5 hover:text-emerald-600 transition-colors"
+          >
+            <Award className="w-4 h-4 text-emerald-600" />
             Keunggulan Layanan
           </a>
-          <a href="/#form-pemesanan" className="hover:text-emerald-600 transition-colors">
+          <a
+            href="/#form-pemesanan"
+            className="inline-flex items-center gap-1.5 hover:text-emerald-600 transition-colors"
+          >
+            <ClipboardList className="w-4 h-4 text-emerald-600" />
             Formulir Pesanan
           </a>
           <Link
@@ -105,10 +123,11 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className={`block py-2 font-semibold ${
+            className={`flex items-center gap-2 py-2 font-semibold ${
               isHome ? 'text-emerald-600' : 'text-slate-700 hover:text-emerald-600'
             }`}
           >
+            <Home className="w-4 h-4 text-emerald-600" />
             Beranda
           </Link>
           <Link
@@ -124,15 +143,17 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
           <a
             href="/#keunggulan"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-slate-700 hover:text-emerald-600 font-semibold"
+            className="flex items-center gap-2 py-2 text-slate-700 hover:text-emerald-600 font-semibold"
           >
+            <Award className="w-4 h-4 text-emerald-600" />
             Keunggulan Layanan
           </a>
           <a
             href="/#form-pemesanan"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-slate-700 hover:text-emerald-600 font-semibold"
+            className="flex items-center gap-2 py-2 text-slate-700 hover:text-emerald-600 font-semibold"
           >
+            <ClipboardList className="w-4 h-4 text-emerald-600" />
             Formulir Pesanan
           </a>
           <Link
