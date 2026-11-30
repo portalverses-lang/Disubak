@@ -12,10 +12,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-emerald-100">
           {/* Brand */}
           <div className="space-y-4">
-            <DisubakLogo size="md" subtitle="Smart Drone Agriculture" />
+            <DisubakLogo size="md" subtitle="Smart Agriculture Solutions" />
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-              Layanan sewa drone penyemprotan lahan pertanian modern dengan presisi GPS tinggi,
-              ramah lingkungan, dan kemudahan pembayaran pasca panen.
+              Solusi pertanian modern terpadu: layanan penyemprotan lahan menggunakan drone presisi
+              tinggi serta penyediaan pupuk, nutrisi tanaman, dan sarana pertanian berkualitas.
             </p>
           </div>
 
@@ -26,17 +26,22 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#beranda" className="hover:text-emerald-600 transition-colors">
+                <Link href="/" className="hover:text-emerald-600 transition-colors">
                   Beranda Utama
+                </Link>
+              </li>
+              <li>
+                <Link href="/produk" className="hover:text-emerald-600 transition-colors font-medium">
+                  Katalog Produk &amp; Jasa Drone
+                </Link>
+              </li>
+              <li>
+                <a href="/#keunggulan" className="hover:text-emerald-600 transition-colors">
+                  6 Keunggulan Layanan Kami
                 </a>
               </li>
               <li>
-                <a href="#keunggulan" className="hover:text-emerald-600 transition-colors">
-                  6 Keunggulan Drone Kami
-                </a>
-              </li>
-              <li>
-                <a href="#form-pemesanan" className="hover:text-emerald-600 transition-colors">
+                <a href="/#form-pemesanan" className="hover:text-emerald-600 transition-colors">
                   Formulir Pemesanan Online
                 </a>
               </li>
@@ -55,12 +60,12 @@ export default function Footer() {
           {/* Kontak Operasional */}
           <div>
             <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">
-              Pusat Komando Drone
+              Pusat Layanan Disubak
             </h4>
             <div className="space-y-3 text-sm">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
-                <span>Sentra Agroteknologi Nusantara, Jawa Barat, Indonesia</span>
+                <span>Sentra Agroteknologi Nusantara, Bali &amp; Jawa, Indonesia</span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -71,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} Disubak Agricultural Drone Service. Hak Cipta Dilindungi.</p>
+          <p>&copy; {new Date().getFullYear()} Disubak Smart Agriculture Solutions. Hak Cipta Dilindungi.</p>
           <p>Dilengkapi Proteksi Keamanan CSRF, Sanitasi XSS, &amp; Geolocation HTTPS</p>
         </div>
       </div>

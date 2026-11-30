@@ -50,3 +50,28 @@ export interface AdminUser {
   createdAt: string;
 }
 
+export type ProductCategory =
+  | 'Pupuk'
+  | 'Pestisida & Nutrisi'
+  | 'Benih Unggul'
+  | 'Alat Pertanian'
+  | 'Lainnya';
+
+export type ProductStockStatus = 'Tersedia' | 'Stok Terbatas' | 'Habis';
+
+export interface ProductItem {
+  id: string;
+  name: string;
+  category: ProductCategory;
+  description: string;
+  price: number;
+  unit: string;
+  imageUrl: string;
+  stockStatus: ProductStockStatus;
+  whatsappNumber?: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+

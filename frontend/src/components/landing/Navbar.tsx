@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, ShieldCheck, Sparkles } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Menu, X, ShieldCheck, Sparkles, Package } from 'lucide-react';
 import DisubakLogo from '@/components/brand/DisubakLogo';
 
 interface NavbarProps {
@@ -10,8 +11,12 @@ interface NavbarProps {
 }
 
 export default function Navbar({ onOpenBookingModal }: NavbarProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isHome = pathname === '/';
+  const isProducts = pathname === '/produk';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,24 +31,40 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-md border-b border-emerald-100 py-3 shadow-sm shadow-emerald-950/5'
-          : 'bg-white/80 backdrop-blur-md border-b border-emerald-100/60 py-4'
+          : 'bg-white/85 backdrop-blur-md border-b border-emerald-100/70 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="group focus:outline-none">
-          <DisubakLogo size="md" subtitle="Smart Drone Agriculture" />
+          <DisubakLogo size="md" subtitle="Smart Agriculture Solutions" />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
-          <a href="#beranda" className="hover:text-emerald-600 transition-colors">
+        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <Link
+            href="/"
+            className={`transition-colors ${
+              isHome ? 'text-emerald-600' : 'hover:text-emerald-600'
+            }`}
+          >
             Beranda
-          </a>
-          <a href="#keunggulan" className="hover:text-emerald-600 transition-colors">
+          </Link>
+          <Link
+            href="/produk"
+            className={`inline-flex items-center gap-1.5 transition-colors ${
+              isProducts
+                ? 'text-emerald-600 font-bold'
+                : 'hover:text-emerald-600'
+            }`}
+          >
+            <Package className="w-4 h-4 text-emerald-600" />
+            Produk
+          </Link>
+          <a href="/#keunggulan" className="hover:text-emerald-600 transition-colors">
             Keunggulan Layanan
           </a>
-          <a href="#form-pemesanan" className="hover:text-emerald-600 transition-colors">
+          <a href="/#form-pemesanan" className="hover:text-emerald-600 transition-colors">
             Formulir Pesanan
           </a>
           <Link
@@ -81,22 +102,34 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-emerald-100 px-4 pt-4 pb-6 space-y-3 shadow-lg">
-          <a
-            href="#beranda"
+          <Link
+            href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-slate-700 hover:text-emerald-600 font-semibold"
+            className={`block py-2 font-semibold ${
+              isHome ? 'text-emerald-600' : 'text-slate-700 hover:text-emerald-600'
+            }`}
           >
             Beranda
-          </a>
+          </Link>
+          <Link
+            href="/produk"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center gap-2 py-2 font-semibold ${
+              isProducts ? 'text-emerald-600' : 'text-slate-700 hover:text-emerald-600'
+            }`}
+          >
+            <Package className="w-4 h-4 text-emerald-600" />
+            Produk
+          </Link>
           <a
-            href="#keunggulan"
+            href="/#keunggulan"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-slate-700 hover:text-emerald-600 font-semibold"
           >
             Keunggulan Layanan
           </a>
           <a
-            href="#form-pemesanan"
+            href="/#form-pemesanan"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-slate-700 hover:text-emerald-600 font-semibold"
           >

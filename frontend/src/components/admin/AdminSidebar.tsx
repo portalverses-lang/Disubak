@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   ClipboardList,
   CheckSquare,
+  Package,
   Users,
   LogOut,
   ExternalLink,
@@ -13,7 +14,7 @@ import {
 import { AdminUser } from '@/types';
 import DisubakLogo from '@/components/brand/DisubakLogo';
 
-export type AdminTabKey = 'dashboard' | 'orders' | 'status' | 'accounts';
+export type AdminTabKey = 'dashboard' | 'orders' | 'status' | 'products' | 'accounts';
 
 interface AdminSidebarProps {
   activeTab: AdminTabKey;
@@ -43,6 +44,11 @@ export default function AdminSidebar({
       key: 'status',
       label: 'Status Pesanan',
       icon: CheckSquare,
+    },
+    {
+      key: 'products',
+      label: 'Produk Pertanian',
+      icon: Package,
     },
     {
       key: 'accounts',

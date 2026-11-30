@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
           <div className="mb-6 pb-5 border-b border-emerald-100">
             <DisubakLogo size="md" subtitle="Portal Login Admin" />
             <p className="text-xs text-slate-500 mt-2">
-              Disubak Agricultural Drone Service &bull; Control Center
+              Disubak Smart Agriculture Solutions &bull; Control Center
             </p>
           </div>
 

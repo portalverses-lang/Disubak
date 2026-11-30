@@ -2,7 +2,14 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { cookies } from 'next/headers';
-import { AdminRole, AdminUser, LandUnitName, OrderItem, OrderStatus } from '@/types';
+import {
+  AdminRole,
+  AdminUser,
+  LandUnitName,
+  OrderItem,
+  OrderStatus,
+  ProductItem,
+} from '@/types';
 import { convertToSquareMeters } from '@/utils/landUnits';
 import { formatWhatsAppNumber } from '@/utils/security';
 
@@ -22,6 +29,7 @@ interface StoredAdmin extends AdminUser {
 interface DatabaseSchema {
   admins: StoredAdmin[];
   orders: OrderItem[];
+  products: ProductItem[];
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -54,6 +62,74 @@ export function sanitizeServerInput(input: unknown): string {
     .replace(/[<>]/g, '')
     .trim();
 }
+
+/**
+ * Validasi & sanitasi URL gambar produk (mendukung https://, http://, path lokal /, atau data:image base64)
+ */
+export function sanitizeImageUrl(input: unknown): string {
+  if (typeof input !== 'string') return '';
+  const trimmed = input.trim();
+  if (!trimmed) return '';
+  if (
+    /^https?:\/\//i.test(trimmed) ||
+    trimmed.startsWith('/') ||
+    /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  return '';
+}
+
+export const DEFAULT_PRODUCTS: ProductItem[] = [
+  {
+    id: 'prd-1001',
+    name: 'Pupuk Organik Cair Subak Pro (1 Liter)',
+    category: 'Pupuk',
+    description:
+      'Nutrisi organik cair konsentrat tinggi yang diformulasikan khusus untuk penyemprotan drone maupun sprayer manual. Mempercepat pertumbuhan anakan padi, meningkatkan bobot bulir, dan memperbaiki kesuburan mikroba tanah.',
+    price: 85000,
+    unit: 'Botol (1 Liter)',
+    imageUrl:
+      'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80',
+    stockStatus: 'Tersedia',
+    whatsappNumber: '6281288009900',
+    isActive: true,
+    createdAt: '2026-11-01T08:00:00.000Z',
+    updatedAt: '2026-11-01T08:00:00.000Z',
+  },
+  {
+    id: 'prd-1002',
+    name: 'Pupuk NPK Majemuk Seimbang 16-16-16 (50 Kg)',
+    category: 'Pupuk',
+    description:
+      'Pupuk NPK granular mudah larut untuk fase vegetatif dan generatif tanaman padi, kopi, jeruk, serta hortikultura. Membantu daun lebih hijau segar, akar kuat, dan hasil panen lebih optimal.',
+    price: 425000,
+    unit: 'Sak (50 Kg)',
+    imageUrl:
+      'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=80',
+    stockStatus: 'Tersedia',
+    whatsappNumber: '6281288009900',
+    isActive: true,
+    createdAt: '2026-11-02T08:00:00.000Z',
+    updatedAt: '2026-11-02T08:00:00.000Z',
+  },
+  {
+    id: 'prd-1003',
+    name: 'Biopestisida Nabati & Pelindung Daun (500 ml)',
+    category: 'Pestisida & Nutrisi',
+    description:
+      'Formula pengendali hama wereng, ulat, dan kutu daun berbasis ekstrak botani ramah lingkungan. Aman bagi ekosistem sawah, tidak meninggalkan residu berbahaya, dan sangat kompatibel dengan nozzle drone presisi.',
+    price: 95000,
+    unit: 'Botol (500 ml)',
+    imageUrl:
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+    stockStatus: 'Tersedia',
+    whatsappNumber: '6281288009900',
+    isActive: true,
+    createdAt: '2026-11-03T08:00:00.000Z',
+    updatedAt: '2026-11-03T08:00:00.000Z',
+  },
+];
 
 /**
  * Buat & Verifikasi JWT menggunakan HMAC-SHA256
@@ -238,6 +314,7 @@ export function readDb(): DatabaseSchema {
           updatedAt: '2026-11-09T02:05:00.000Z',
         },
       ],
+      products: DEFAULT_PRODUCTS,
     };
 
     fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf8');
@@ -245,7 +322,17 @@ export function readDb(): DatabaseSchema {
   }
 
   const raw = fs.readFileSync(DB_FILE, 'utf8');
-  return JSON.parse(raw) as DatabaseSchema;
+  const parsed = JSON.parse(raw) as Partial<DatabaseSchema>;
+  if (!Array.isArray(parsed.products)) {
+    const migrated: DatabaseSchema = {
+      admins: parsed.admins || [],
+      orders: parsed.orders || [],
+      products: DEFAULT_PRODUCTS,
+    };
+    fs.writeFileSync(DB_FILE, JSON.stringify(migrated, null, 2), 'utf8');
+    return migrated;
+  }
+  return parsed as DatabaseSchema;
 }
 
 export function writeDb(data: DatabaseSchema): void {

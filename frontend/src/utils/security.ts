@@ -28,8 +28,34 @@ export function formatWhatsAppNumber(rawPhone: string): string {
 export function buildWhatsAppUrl(phone: string, customerName?: string, orderCode?: string): string {
   const formattedPhone = formatWhatsAppNumber(phone);
   const message = customerName
-    ? `Halo Bapak/Ibu ${customerName}, kami dari Tim Operasional Disubak Drone Pertanian ingin mengonfirmasi pesanan penyemprotan lahan Anda${orderCode ? ` (${orderCode})` : ''}.`
-    : 'Halo, kami dari Tim Operasional Disubak Drone Pertanian.';
+    ? `Halo Bapak/Ibu ${customerName}, kami dari Tim Operasional Disubak ingin mengonfirmasi pesanan penyemprotan lahan Anda${orderCode ? ` (${orderCode})` : ''}.`
+    : 'Halo, kami dari Tim Operasional Disubak.';
+  return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Format angka menjadi mata uang Rupiah (contoh: Rp 85.000)
+ */
+export function formatRupiah(amount: number): string {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(Number(amount) || 0);
+}
+
+/**
+ * Membuat tautan WhatsApp untuk pemesanan produk pertanian dari halaman Produk
+ */
+export function buildProductWhatsAppUrl(
+  productName: string,
+  price: number,
+  unit: string,
+  phone = '6281288009900'
+): string {
+  const formattedPhone = formatWhatsAppNumber(phone);
+  const message = `Halo Admin Disubak, saya tertarik memesan produk *${productName}* (${formatRupiah(price)} / ${unit}). Mohon informasi ketersediaan dan cara pemesanannya.`;
   return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
 }
 
