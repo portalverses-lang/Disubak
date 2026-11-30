@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Browser Window -->
+  <rect width="1280" height="760" rx="16" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+  <rect width="1280" height="44" rx="16" fill="#0f172a"/>
+  <rect y="28" width="1280" height="16" fill="#0f172a"/>
+  <circle cx="26" cy="22" r="6.5" fill="#ef4444"/>
+  <circle cx="48" cy="22" r="6.5" fill="#f59e0b"/>
+  <circle cx="70" cy="22" r="6.5" fill="#10b981"/>
+  <rect x="280" y="9" width="720" height="26" rx="8" fill="#020617" stroke="#1e293b"/>
+  <text x="640" y="26" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+    🔒 https://uniagros.id/#form-pemesanan — Formulir Pemesanan &amp; Deteksi Titik Koordinat GPS
+  </text>
+
+  <!-- Left Column: Information & Steps -->
+  <g transform="translate(65, 95)">
+    <rect width="195" height="28" rx="14" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.35"/>
+    <text x="97" y="18" fill="#34d399" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1" text-anchor="middle">
+      PEMESANAN CEPAT &amp; MUDAH
+    </text>
+
+    <text x="0" y="68" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="900">Jadwalkan Penyemprotan</text>
+    <text x="0" y="106" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="900">Drone untuk Lahan Anda</text>
+    <text x="0" y="144" fill="#34d399" font-family="Inter, sans-serif" font-size="30" font-weight="900">Hari Ini</text>
+
+    <text x="0" y="185" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">
+      Cukup isi data diri, satuan luas lahan (Meter Persegi,
+    </text>
+    <text x="0" y="206" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">
+      Are, Hektar, Ru, atau Tumbak), lalu tekan tombol
+    </text>
+    <text x="0" y="227" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">
+      "Dapatkan Lokasi Saya" untuk mengunci titik GPS.
+    </text>
+
+    <!-- Feature Info Box 1 -->
+    <rect x="0" y="260" width="420" height="76" rx="16" fill="#0f172a" stroke="#1e293b"/>
+    <text x="24" y="294" fill="#34d399" font-family="Inter, sans-serif" font-size="18">📍</text>
+    <text x="56" y="292" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Otomatisasi Titik Koordinat GPS</text>
+    <text x="56" y="314" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Terintegrasi langsung dengan Browser Geolocation API &amp; Maps.</text>
+
+    <!-- Feature Info Box 2 -->
+    <rect x="0" y="352" width="420" height="76" rx="16" fill="#0f172a" stroke="#1e293b"/>
+    <text x="24" y="386" fill="#34d399" font-family="Inter, sans-serif" font-size="18">💬</text>
+    <text x="56" y="384" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Konfirmasi Langsung via WhatsApp</text>
+    <text x="56" y="406" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Tim pilot drone segera menghubungi nomor WA aktif Anda.</text>
+
+    <!-- Feature Info Box 3 -->
+    <rect x="0" y="444" width="420" height="76" rx="16" fill="#0f172a" stroke="#1e293b"/>
+    <text x="24" y="478" fill="#34d399" font-family="Inter, sans-serif" font-size="18">🔒</text>
+    <text x="56" y="476" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Keamanan Data &amp; Privasi Terjamin</text>
+    <text x="56" y="498" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Dilindungi enkripsi HTTPS, sanitasi anti-XSS, &amp; token CSRF.</text>
+  </g>
+
+  <!-- Right Column: Booking Form Card -->
+  <g transform="translate(530, 74)">
+    <rect width="685" height="645" rx="28" fill="#0f172a" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.5"/>
+
+    <!-- Input 1: Nama Lengkap & Nomor WhatsApp -->
+    <text x="36" y="44" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="700">Nama Lengkap <tspan fill="#34d399">*</tspan></text>
+    <rect x="36" y="54" width="295" height="44" rx="12" fill="#020617" stroke="#334155"/>
+    <text x="52" y="81" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5">H. Suryono Putro</text>
+
+    <text x="354" y="44" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="700">Nomor WhatsApp Aktif <tspan fill="#34d399">*</tspan></text>
+    <rect x="354" y="54" width="295" height="44" rx="12" fill="#020617" stroke="#334155"/>
+    <text x="370" y="81" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5">081234567890</text>
+
+    <!-- Input 2: Alamat Lengkap -->
+    <text x="36" y="130" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="700">Alamat Lengkap Lahan <tspan fill="#34d399">*</tspan></text>
+    <rect x="36" y="140" width="613" height="72" rx="12" fill="#020617" stroke="#334155"/>
+    <text x="52" y="168" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5">Blok Sawah Kidul RT 04/RW 02, Desa Sukamaju, Kec. Cianjur,</text>
+    <text x="52" y="190" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5">Kabupaten Cianjur, Jawa Barat</text>
+
+    <!-- Input 3: Luas Lahan & Dropdown Satuan -->
+    <text x="36" y="244" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="700">Luas Lahan &amp; Satuan <tspan fill="#34d399">*</tspan></text>
+    <rect x="435" y="226" width="214" height="24" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.3"/>
+    <text x="542" y="242" fill="#34d399" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      Setara: 25.000 m² (≈ 2.500 Ha)
+    </text>
+
+    <rect x="36" y="256" width="360" height="46" rx="12" fill="#020617" stroke="#10b981"/>
+    <text x="52" y="284" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">2.5</text>
+
+    <!-- Dropdown Satuan Options Preview -->
+    <rect x="410" y="256" width="239" height="46" rx="12" fill="#020617" stroke="#10b981"/>
+    <text x="428" y="284" fill="#34d399" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Hektar (ha)</text>
+    <text x="622" y="284" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">▼</text>
+    <text x="36" y="320" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">
+      Pilihan Satuan Dropdown: Meter Persegi (m²) • Are • Hektar (ha) • Ru (Jawa) • Tumbak (Sunda)
+    </text>
+
+    <!-- Input 4: Titik Koordinat Lahan (GPS Geolocation Box) -->
+    <rect x="36" y="340" width="613" height="202" rx="18" fill="#020617" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="56" y="372" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">
+      📍 Titik Koordinat Lahan (GPS) <tspan fill="#34d399">*</tspan>
+    </text>
+    <text x="56" y="392" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">
+      Klik tombol di samping saat berada di lokasi lahan untuk mengisi otomatis.
+    </text>
+
+    <!-- Button: Dapatkan Lokasi Saya -->
+    <rect x="432" y="355" width="196" height="40" rx="12" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="530" y="380" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">
+      🧭 Dapatkan Lokasi Saya
+    </text>
+
+    <!-- Latitude & Longitude Inputs -->
+    <text x="56" y="424" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">Latitude (Garis Lintang)</text>
+    <rect x="56" y="432" width="278" height="40" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="72" y="457" fill="#6ee7b7" font-family="monospace" font-size="13.5" font-weight="700">-6.8168214</text>
+
+    <text x="350" y="424" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">Longitude (Garis Bujur)</text>
+    <rect x="350" y="432" width="278" height="40" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="366" y="457" fill="#6ee7b7" font-family="monospace" font-size="13.5" font-weight="700">107.1424812</text>
+
+    <!-- Preview Google Maps Link -->
+    <line x1="56" y1="490" x2="628" y2="490" stroke="#1e293b"/>
+    <text x="56" y="516" fill="#34d399" font-family="Inter, sans-serif" font-size="12" font-weight="600">
+      ✨ Koordinat siap dikirim (Akurasi GPS ±6 meter)
+    </text>
+    <text x="628" y="516" fill="#5eead4" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="end" text-decoration="underline">
+      Cek Titik di Google Maps ↗
+    </text>
+
+    <!-- Submit Button: Kirim Pesanan -->
+    <rect x="36" y="562" width="613" height="56" rx="16" fill="url(#ctaGrad)"/>
+    <text x="342" y="596" fill="#020617" font-family="Inter, sans-serif" font-size="17" font-weight="900" text-anchor="middle">
+      🚀 Kirim Pesanan
+    </text>
+  </g>
+</svg>

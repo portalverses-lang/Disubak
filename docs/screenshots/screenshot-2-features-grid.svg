@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cardGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="cardGradAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Browser Window -->
+  <rect width="1280" height="760" rx="16" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+  <rect width="1280" height="44" rx="16" fill="#0f172a"/>
+  <rect y="28" width="1280" height="16" fill="#0f172a"/>
+  <circle cx="26" cy="22" r="6.5" fill="#ef4444"/>
+  <circle cx="48" cy="22" r="6.5" fill="#f59e0b"/>
+  <circle cx="70" cy="22" r="6.5" fill="#10b981"/>
+  <rect x="280" y="9" width="720" height="26" rx="8" fill="#020617" stroke="#1e293b"/>
+  <text x="640" y="26" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+    🔒 https://uniagros.id/#keunggulan — 6 Keunggulan Layanan Penyemprotan Drone
+  </text>
+
+  <!-- Section Header -->
+  <rect x="520" y="74" width="240" height="28" rx="14" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.35"/>
+  <text x="640" y="92" fill="#34d399" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.2" text-anchor="middle">
+    KEUNGGULAN LAYANAN KAMI
+  </text>
+
+  <text x="640" y="138" fill="#ffffff" font-family="Inter, sans-serif" font-size="34" font-weight="900" text-anchor="middle">
+    Mengapa Ribuan Petani Beralih ke <tspan fill="#34d399">Drone Uniagros?</tspan>
+  </text>
+  <text x="640" y="168" fill="#94a3b8" font-family="Inter, sans-serif" font-size="14.5" text-anchor="middle">
+    Solusi penyemprotan modern yang menggabungkan kecepatan teknologi otonom dengan skema pembiayaan pro-petani.
+  </text>
+
+  <!-- ROW 1: 3 Cards -->
+  <!-- Card 1: Efisiensi Waktu -->
+  <g transform="translate(65, 200)">
+    <rect width="365" height="240" rx="24" fill="url(#cardGrad1)" stroke="#10b981" stroke-opacity="0.35"/>
+    <rect x="28" y="26" width="52" height="52" rx="14" fill="#020617" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="54" y="60" fill="#34d399" font-family="Inter, sans-serif" font-size="24" text-anchor="middle">⏱</text>
+    <rect x="225" y="36" width="112" height="26" rx="13" fill="#020617" stroke="#10b981" stroke-opacity="0.3"/>
+    <text x="281" y="53" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">60x Lebih Cepat</text>
+    <text x="28" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">Efisiensi Waktu</text>
+    <text x="28" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">Penyemprotan selesai dalam hitungan</text>
+    <text x="28" y="168" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">menit, bukan hari. Menghemat waktu</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">kerja secara drastis.</text>
+  </g>
+
+  <!-- Card 2: Hemat Biaya -->
+  <g transform="translate(457, 200)">
+    <rect width="365" height="240" rx="24" fill="url(#cardGrad1)" stroke="#1e293b"/>
+    <rect x="28" y="26" width="52" height="52" rx="14" fill="#020617" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="54" y="60" fill="#34d399" font-family="Inter, sans-serif" font-size="24" text-anchor="middle">💰</text>
+    <rect x="225" y="36" width="112" height="26" rx="13" fill="#020617" stroke="#10b981" stroke-opacity="0.3"/>
+    <text x="281" y="53" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Hemat s/d 40%</text>
+    <text x="28" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">Hemat Biaya</text>
+    <text x="28" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">Biaya operasional lebih rendah</text>
+    <text x="28" y="168" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">dibandingkan metode manual dengan</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">hasil yang lebih maksimal.</text>
+  </g>
+
+  <!-- Card 3: Bayar Setelah Panen -->
+  <g transform="translate(850, 200)">
+    <rect width="365" height="240" rx="24" fill="url(#cardGradAmber)" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <rect x="28" y="26" width="52" height="52" rx="14" fill="#020617" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text x="54" y="60" fill="#fbbf24" font-family="Inter, sans-serif" font-size="24" text-anchor="middle">🌾</text>
+    <rect x="235" y="36" width="102" height="26" rx="13" fill="#020617" stroke="#f59e0b" stroke-opacity="0.3"/>
+    <text x="286" y="53" fill="#fcd34d" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Pro-Petani</text>
+    <text x="28" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">Bayar Setelah Panen</text>
+    <text x="28" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">Sistem pembayaran fleksibel yang</text>
+    <text x="28" y="168" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">berpihak pada petani. Anda bisa</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">membayar setelah masa panen tiba.</text>
+  </g>
+
+  <!-- ROW 2: 3 Cards -->
+  <!-- Card 4: Presisi Tinggi & Merata -->
+  <g transform="translate(65, 468)">
+    <rect width="365" height="240" rx="24" fill="url(#cardGrad1)" stroke="#1e293b"/>
+    <rect x="28" y="26" width="52" height="52" rx="14" fill="#020617" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="54" y="60" fill="#34d399" font-family="Inter, sans-serif" font-size="24" text-anchor="middle">🎯</text>
+    <rect x="215" y="36" width="122" height="26" rx="13" fill="#020617" stroke="#10b981" stroke-opacity="0.3"/>
+    <text x="276" y="53" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Radar &amp; RTK GPS</text>
+    <text x="28" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">Presisi Tinggi &amp; Merata</text>
+    <text x="28" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">Teknologi drone memastikan setiap</text>
+    <text x="28" y="168" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">sudut lahan terkena semprotan pupuk/</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">pestisida dengan takaran yang pas.</text>
+  </g>
+
+  <!-- Card 5: Aman bagi Petani -->
+  <g transform="translate(457, 468)">
+    <rect width="365" height="240" rx="24" fill="url(#cardGrad1)" stroke="#1e293b"/>
+    <rect x="28" y="26" width="52" height="52" rx="14" fill="#020617" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="54" y="60" fill="#34d399" font-family="Inter, sans-serif" font-size="24" text-anchor="middle">🛡</text>
+    <rect x="195" y="36" width="142" height="26" rx="13" fill="#020617" stroke="#10b981" stroke-opacity="0.3"/>
+    <text x="266" y="53" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Zero Chemical Risk</text>
+    <text x="28" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">Aman bagi Petani</text>
+    <text x="28" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">Nihil risiko paparan bahan kimia</text>
+    <text x="28" y="168" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">secara langsung, menjaga kesehatan</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">Anda dan pekerja.</text>
+  </g>
+
+  <!-- Card 6: Ramah Lingkungan -->
+  <g transform="translate(850, 468)">
+    <rect width="365" height="240" rx="24" fill="url(#cardGrad1)" stroke="#1e293b"/>
+    <rect x="28" y="26" width="52" height="52" rx="14" fill="#020617" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="54" y="60" fill="#34d399" font-family="Inter, sans-serif" font-size="24" text-anchor="middle">🍃</text>
+    <rect x="225" y="36" width="112" height="26" rx="13" fill="#020617" stroke="#10b981" stroke-opacity="0.3"/>
+    <text x="281" y="53" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Hemat Air 90%</text>
+    <text x="28" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">Ramah Lingkungan</text>
+    <text x="28" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">Penggunaan cairan yang lebih terukur</text>
+    <text x="28" y="168" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">mengurangi limbah kimia ke tanah dan</text>
+    <text x="28" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5">sumber air sekitar.</text>
+  </g>
+</svg>

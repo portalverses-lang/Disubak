@@ -1,0 +1,52 @@
+export type LandUnitName = 'Meter Persegi' | 'Are' | 'Hektar' | 'Ru' | 'Tumbak';
+
+export type OrderStatus = 'Menunggu' | 'Diproses' | 'Selesai';
+
+export type AdminRole = 'super_admin' | 'operational_admin';
+
+export interface BookingFormPayload {
+  fullName: string;
+  address: string;
+  whatsappNumber: string;
+  landArea: number | string;
+  landUnit: LandUnitName;
+  latitude: number | string;
+  longitude: number | string;
+  gpsAccuracy?: number | null;
+}
+
+export interface OrderItem {
+  id: string;
+  orderCode: string;
+  fullName: string;
+  address: string;
+  whatsappNumber: string;
+  landArea: number;
+  landUnit: LandUnitName;
+  landAreaSqm: number;
+  latitude: number;
+  longitude: number;
+  gpsAccuracy?: number | null;
+  status: OrderStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OrderStats {
+  totalOrders: number;
+  pendingOrders: number;
+  processingOrders: number;
+  completedOrders: number;
+  totalAreaSqm: number;
+}
+
+export interface AdminUser {
+  id: string;
+  fullName: string;
+  email: string;
+  role: AdminRole;
+  isActive: boolean;
+  lastLoginAt?: string | null;
+  createdAt: string;
+}
+

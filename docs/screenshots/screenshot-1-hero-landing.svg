@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#022c22"/>
+      <stop offset="45%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="heroOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#020617" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#bef264"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="fieldGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#10b981" stroke-width="0.6" stroke-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <!-- Browser Window Frame -->
+  <rect width="1280" height="760" rx="16" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+  <rect width="1280" height="44" rx="16" fill="#0f172a"/>
+  <rect y="28" width="1280" height="16" fill="#0f172a"/>
+  <circle cx="26" cy="22" r="6.5" fill="#ef4444"/>
+  <circle cx="48" cy="22" r="6.5" fill="#f59e0b"/>
+  <circle cx="70" cy="22" r="6.5" fill="#10b981"/>
+  <rect x="280" y="9" width="720" height="26" rx="8" fill="#020617" stroke="#1e293b"/>
+  <text x="640" y="26" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle">
+    🔒 https://uniagros.id — Layanan Sewa Drone Penyemprotan Lahan Pertanian Presisi
+  </text>
+
+  <!-- Hero Video Simulation Background (Aerial Farmland + Spraying Drone) -->
+  <rect y="44" width="1280" height="716" fill="url(#bgGrad)"/>
+  <rect y="44" width="1280" height="716" fill="url(#fieldGrid)"/>
+  <!-- Perspective Crop Rows -->
+  <g stroke="#10b981" stroke-opacity="0.18" stroke-width="2">
+    <line x1="640" y1="220" x2="-100" y2="760"/>
+    <line x1="640" y1="220" x2="180" y2="760"/>
+    <line x1="640" y1="220" x2="420" y2="760"/>
+    <line x1="640" y1="220" x2="640" y2="760"/>
+    <line x1="640" y1="220" x2="860" y2="760"/>
+    <line x1="640" y1="220" x2="1100" y2="760"/>
+    <line x1="640" y1="220" x2="1380" y2="760"/>
+  </g>
+
+  <!-- Subtle Drone Silhouette & Spray Mist Illustration in Video Background -->
+  <g opacity="0.28" transform="translate(930, 140)">
+    <polygon points="110,70 30,210 190,210" fill="url(#emeraldGrad)" opacity="0.35"/>
+    <line x1="30" y1="55" x2="190" y2="55" stroke="#6ee7b7" stroke-width="5" stroke-linecap="round"/>
+    <rect x="85" y="42" width="50" height="26" rx="8" fill="#34d399"/>
+    <ellipse cx="30" cy="48" rx="28" ry="5" fill="#a7f3d0"/>
+    <ellipse cx="190" cy="48" rx="28" ry="5" fill="#a7f3d0"/>
+  </g>
+
+  <!-- Dark Gradient Overlay & Radial Glow -->
+  <rect y="44" width="1280" height="716" fill="url(#heroOverlay)"/>
+  <rect y="44" width="1280" height="716" fill="url(#glow)"/>
+
+  <!-- Top Navbar -->
+  <rect x="0" y="44" width="1280" height="76" fill="#020617" fill-opacity="0.78"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#10b981" stroke-opacity="0.2"/>
+
+  <!-- Brand Logo -->
+  <rect x="72" y="60" width="44" height="44" rx="12" fill="url(#emeraldGrad)"/>
+  <text x="94" y="89" fill="#020617" font-family="Inter, sans-serif" font-size="22" font-weight="900" text-anchor="middle">✈</text>
+  <text x="128" y="80" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">UNI<tspan fill="#34d399">AGROS</tspan></text>
+  <text x="128" y="96" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">SMART DRONE AGRICULTURE</text>
+
+  <!-- Navbar Links -->
+  <text x="510" y="87" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Beranda</text>
+  <text x="610" y="87" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Keunggulan Layanan</text>
+  <text x="785" y="87" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Formulir Pesanan</text>
+  <text x="935" y="87" fill="#34d399" font-family="Inter, sans-serif" font-size="14" font-weight="600">🛡 Admin Panel</text>
+
+  <!-- Navbar CTA -->
+  <rect x="1060" y="62" width="148" height="40" rx="12" fill="#10b981"/>
+  <text x="1134" y="87" fill="#020617" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" text-anchor="middle">✨ Pesan Sekarang</text>
+
+  <!-- Hero Content -->
+  <!-- Badge -->
+  <rect x="415" y="168" width="450" height="36" rx="18" fill="#10b981" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.4"/>
+  <text x="640" y="191" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    🌱 Teknologi Drone Pertanian Presisi Generasi Terbaru
+  </text>
+
+  <!-- Headline -->
+  <text x="640" y="264" fill="#ffffff" font-family="Inter, sans-serif" font-size="48" font-weight="900" text-anchor="middle">
+    Revolusi Pertanian Modern dengan
+  </text>
+  <text x="640" y="324" fill="url(#textGrad)" font-family="Inter, sans-serif" font-size="50" font-weight="900" text-anchor="middle">
+    Drone Penyemprot Lahan
+  </text>
+  <text x="640" y="382" fill="#ffffff" font-family="Inter, sans-serif" font-size="46" font-weight="900" text-anchor="middle">
+    Berpresisi Tinggi
+  </text>
+
+  <!-- Subheadline -->
+  <text x="640" y="430" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="17" text-anchor="middle">
+    Semprot pupuk cair dan pestisida secara merata ke seluruh sudut lahan dalam hitungan menit.
+  </text>
+  <text x="640" y="456" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="17" text-anchor="middle">
+    Lebih hemat biaya, nihil paparan kimia bagi petani, dan dilengkapi program <tspan fill="#6ee7b7" font-weight="700" text-decoration="underline">Bayar Setelah Panen</tspan>.
+  </text>
+
+  <!-- Primary CTA Button "Pesan Sekarang" & Secondary Button -->
+  <rect x="395" y="492" width="245" height="62" rx="16" fill="url(#emeraldGrad)"/>
+  <text x="517" y="530" fill="#020617" font-family="Inter, sans-serif" font-size="20" font-weight="900" text-anchor="middle">
+    Pesan Sekarang  →
+  </text>
+
+  <rect x="658" y="492" width="235" height="62" rx="16" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="775" y="529" fill="#ffffff" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">
+    Lihat Keunggulan Kami
+  </text>
+
+  <!-- Bottom 3 Highlight Trust Indicators -->
+  <line x1="190" y1="590" x2="1090" y2="590" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <!-- Card 1 -->
+  <rect x="190" y="614" width="280" height="82" rx="16" fill="#0f172a" fill-opacity="0.75" stroke="#1e293b"/>
+  <rect x="210" y="633" width="44" height="44" rx="12" fill="#10b981" fill-opacity="0.2"/>
+  <text x="232" y="662" fill="#34d399" font-family="Inter, sans-serif" font-size="20" text-anchor="middle">⏱</text>
+  <text x="268" y="652" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="800">10-15 Menit / Ha</text>
+  <text x="268" y="674" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">60x Lebih Cepat dari Manual</text>
+
+  <!-- Card 2 -->
+  <rect x="500" y="614" width="280" height="82" rx="16" fill="#0f172a" fill-opacity="0.75" stroke="#1e293b"/>
+  <rect x="520" y="633" width="44" height="44" rx="12" fill="#10b981" fill-opacity="0.2"/>
+  <text x="542" y="662" fill="#34d399" font-family="Inter, sans-serif" font-size="20" text-anchor="middle">✔</text>
+  <text x="578" y="652" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="800">Bayar Pasca Panen</text>
+  <text x="578" y="674" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Ringankan Arus Kas Petani</text>
+
+  <!-- Card 3 -->
+  <rect x="810" y="614" width="280" height="82" rx="16" fill="#0f172a" fill-opacity="0.75" stroke="#1e293b"/>
+  <rect x="830" y="633" width="44" height="44" rx="12" fill="#10b981" fill-opacity="0.2"/>
+  <text x="852" y="662" fill="#34d399" font-family="Inter, sans-serif" font-size="20" text-anchor="middle">📍</text>
+  <text x="888" y="652" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="800">100% Presisi GPS</text>
+  <text x="888" y="674" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Terkoneksi Titik Koordinat Lahan</text>
+</svg>

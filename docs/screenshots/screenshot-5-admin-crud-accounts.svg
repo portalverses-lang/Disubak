@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="100%" height="100%">
+  <!-- Browser Window -->
+  <rect width="1280" height="760" rx="16" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+  <rect width="1280" height="44" rx="16" fill="#0f172a"/>
+  <rect y="28" width="1280" height="16" fill="#0f172a"/>
+  <circle cx="26" cy="22" r="6.5" fill="#ef4444"/>
+  <circle cx="48" cy="22" r="6.5" fill="#f59e0b"/>
+  <circle cx="70" cy="22" r="6.5" fill="#10b981"/>
+  <rect x="280" y="9" width="720" height="26" rx="8" fill="#020617" stroke="#1e293b"/>
+  <text x="640" y="26" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+    🔒 https://uniagros.id/admin — Pengaturan Akun &amp; Manajemen Hak Akses Admin (CRUD)
+  </text>
+
+  <!-- Left Sidebar (260px) -->
+  <rect x="0" y="44" width="260" height="716" fill="#0f172a"/>
+  <line x1="260" y1="44" x2="260" y2="760" stroke="#1e293b"/>
+
+  <rect x="22" y="64" width="38" height="38" rx="10" fill="#10b981"/>
+  <text x="41" y="89" fill="#020617" font-family="Inter, sans-serif" font-size="18" font-weight="900" text-anchor="middle">✈</text>
+  <text x="72" y="82" fill="#ffffff" font-family="Inter, sans-serif" font-size="17" font-weight="900">UNI<tspan fill="#34d399">AGROS</tspan></text>
+  <text x="72" y="98" fill="#34d399" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1">ADMIN CONTROL CENTER</text>
+  <line x1="0" y1="118" x2="260" y2="118" stroke="#1e293b"/>
+
+  <!-- Profile -->
+  <rect x="0" y="119" width="260" height="74" fill="#020617" fill-opacity="0.45"/>
+  <text x="22" y="139" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Login sebagai:</text>
+  <text x="22" y="157" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Ir. Hendra Wijaya</text>
+  <text x="22" y="176" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">admin@uniagros.id</text>
+  <rect x="160" y="162" width="80" height="20" rx="6" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="200" y="176" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">ADMIN UTAMA</text>
+  <line x1="0" y1="193" x2="260" y2="193" stroke="#1e293b"/>
+
+  <!-- Nav Items -->
+  <rect x="16" y="212" width="228" height="44" rx="12" fill="transparent"/>
+  <text x="36" y="239" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">📊  Beranda (Dashboard)</text>
+
+  <rect x="16" y="264" width="228" height="44" rx="12" fill="transparent"/>
+  <text x="36" y="291" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">📋  Request Order</text>
+
+  <rect x="16" y="316" width="228" height="44" rx="12" fill="transparent"/>
+  <text x="36" y="343" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">☑  Status Pesanan</text>
+
+  <rect x="16" y="368" width="228" height="44" rx="12" fill="#10b981"/>
+  <text x="36" y="395" fill="#020617" font-family="Inter, sans-serif" font-size="13.5" font-weight="800">👥  Pengaturan Akun</text>
+
+  <!-- Main Content -->
+  <g transform="translate(292, 68)">
+    <text x="0" y="26" fill="#ffffff" font-family="Inter, sans-serif" font-size="24" font-weight="900">
+      Pengaturan Akun &amp; Manajemen Admin (CRUD)
+    </text>
+    <text x="0" y="48" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">
+      Manajemen Create, Read, Update, Delete hak akses pengelola sistem Uniagros oleh Admin Utama.
+    </text>
+
+    <!-- Button: Tambah Admin Baru -->
+    <rect x="764" y="6" width="190" height="44" rx="12" fill="#10b981"/>
+    <text x="859" y="33" fill="#020617" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" text-anchor="middle">
+      ➕ Tambah Admin Baru
+    </text>
+
+    <!-- Admin Users Table -->
+    <rect x="0" y="74" width="954" height="270" rx="18" fill="#0f172a" stroke="#1e293b"/>
+    <rect x="1" y="75" width="952" height="44" rx="18" fill="#020617"/>
+    <text x="24" y="102" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="800">NAMA LENGKAP</text>
+    <text x="295" y="102" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="800">EMAIL LOGIN</text>
+    <text x="505" y="102" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="800">PERAN (ROLE)</text>
+    <text x="665" y="102" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="800">STATUS AKUN</text>
+    <text x="930" y="102" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="800" text-anchor="end">AKSI CRUD</text>
+
+    <!-- Row 1: Super Admin -->
+    <g transform="translate(0, 120)">
+      <line x1="0" y1="0" x2="954" y2="0" stroke="#1e293b"/>
+      <text x="24" y="38" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Ir. Hendra Wijaya</text>
+      <rect x="155" y="22" width="44" height="20" rx="6" fill="#10b981" fill-opacity="0.2"/>
+      <text x="177" y="36" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Anda</text>
+
+      <text x="295" y="38" fill="#cbd5e1" font-family="monospace" font-size="12.5">admin@uniagros.id</text>
+
+      <rect x="505" y="18" width="110" height="28" rx="8" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-opacity="0.4"/>
+      <text x="560" y="36" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Admin Utama</text>
+
+      <rect x="665" y="18" width="64" height="28" rx="14" fill="#10b981" fill-opacity="0.15"/>
+      <text x="697" y="36" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Aktif</text>
+
+      <rect x="862" y="18" width="68" height="28" rx="8" fill="#1e293b"/>
+      <text x="896" y="36" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✏ Edit</text>
+    </g>
+
+    <!-- Row 2: Operational Admin 1 -->
+    <g transform="translate(0, 190)">
+      <line x1="0" y1="0" x2="954" y2="0" stroke="#1e293b"/>
+      <text x="24" y="38" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Rizky Pratama (Koordinator Pilot)</text>
+      <text x="295" y="38" fill="#cbd5e1" font-family="monospace" font-size="12.5">operasional@uniagros.id</text>
+
+      <rect x="505" y="18" width="136" height="28" rx="8" fill="#0ea5e9" fill-opacity="0.18" stroke="#0ea5e9" stroke-opacity="0.4"/>
+      <text x="573" y="36" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Admin Operasional</text>
+
+      <rect x="665" y="18" width="64" height="28" rx="14" fill="#10b981" fill-opacity="0.15"/>
+      <text x="697" y="36" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Aktif</text>
+
+      <rect x="774" y="18" width="68" height="28" rx="8" fill="#1e293b"/>
+      <text x="808" y="36" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✏ Edit</text>
+
+      <rect x="850" y="18" width="80" height="28" rx="8" fill="#ef4444" fill-opacity="0.15" stroke="#ef4444" stroke-opacity="0.35"/>
+      <text x="890" y="36" fill="#fca5a5" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">🗑 Hapus</text>
+    </g>
+
+    <!-- Row 3: Operational Admin 2 -->
+    <g transform="translate(0, 260)">
+      <line x1="0" y1="0" x2="954" y2="0" stroke="#1e293b"/>
+      <text x="24" y="38" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Bagus Setiawan (Wilayah Jawa Tengah)</text>
+      <text x="295" y="38" fill="#cbd5e1" font-family="monospace" font-size="12.5">jateng@uniagros.id</text>
+
+      <rect x="505" y="18" width="136" height="28" rx="8" fill="#0ea5e9" fill-opacity="0.18" stroke="#0ea5e9" stroke-opacity="0.4"/>
+      <text x="573" y="36" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Admin Operasional</text>
+
+      <rect x="665" y="18" width="64" height="28" rx="14" fill="#10b981" fill-opacity="0.15"/>
+      <text x="697" y="36" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Aktif</text>
+
+      <rect x="774" y="18" width="68" height="28" rx="8" fill="#1e293b"/>
+      <text x="808" y="36" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✏ Edit</text>
+
+      <rect x="850" y="18" width="80" height="28" rx="8" fill="#ef4444" fill-opacity="0.15" stroke="#ef4444" stroke-opacity="0.35"/>
+      <text x="890" y="36" fill="#fca5a5" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">🗑 Hapus</text>
+    </g>
+
+    <!-- Bottom Card: Form Tambah / Edit Admin Preview -->
+    <rect x="0" y="368" width="954" height="295" rx="20" fill="#0f172a" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="28" y="404" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="800">
+      Formulir Tambah / Edit Akun Pengelola Admin
+    </text>
+    <line x1="28" y1="418" x2="926" y2="418" stroke="#1e293b"/>
+
+    <text x="28" y="446" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="700">NAMA LENGKAP ADMIN</text>
+    <rect x="28" y="454" width="430" height="42" rx="10" fill="#020617" stroke="#334155"/>
+    <text x="44" y="480" fill="#ffffff" font-family="Inter, sans-serif" font-size="13">Andi Kurniawan (Cabang Subang)</text>
+
+    <text x="490" y="446" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="700">ALAMAT EMAIL LOGIN</text>
+    <rect x="490" y="454" width="436" height="42" rx="10" fill="#020617" stroke="#334155"/>
+    <text x="506" y="480" fill="#ffffff" font-family="Inter, sans-serif" font-size="13">subang@uniagros.id</text>
+
+    <text x="28" y="526" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="700">PASSWORD LOGIN (BCRYPT / PBKDF2 ENCRYPTED)</text>
+    <rect x="28" y="534" width="430" height="42" rx="10" fill="#020617" stroke="#334155"/>
+    <text x="44" y="560" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="14">••••••••••••</text>
+
+    <text x="490" y="526" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="700">LEVEL AKSES (ROLE)</text>
+    <rect x="490" y="534" width="436" height="42" rx="10" fill="#020617" stroke="#10b981"/>
+    <text x="506" y="560" fill="#34d399" font-family="Inter, sans-serif" font-size="13" font-weight="700">Admin Operasional ▼</text>
+
+    <rect x="742" y="598" width="184" height="42" rx="10" fill="#10b981"/>
+    <text x="834" y="624" fill="#020617" font-family="Inter, sans-serif" font-size="13" font-weight="800" text-anchor="middle">
+      Simpan Akun Admin
+    </text>
+  </g>
+</svg>
