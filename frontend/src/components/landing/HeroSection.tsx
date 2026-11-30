@@ -20,17 +20,10 @@ export default function HeroSection({ onOpenBookingModal }: HeroSectionProps) {
           loop
           muted
           playsInline
-          poster="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1920&q=80"
-          className="w-full h-full object-cover scale-105 opacity-40"
+          poster="/videos/hero-disubak-poster.jpg"
+          className="w-full h-full object-cover scale-105 opacity-45"
         >
-          <source
-            src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-green-farmland-41465-large.mp4"
-            type="video/mp4"
-          />
-          <source
-            src="https://cdn.pixabay.com/video/2021/08/10/84574-586228759_large.mp4"
-            type="video/mp4"
-          />
+          <source src="/videos/hero-disubak.mp4" type="video/mp4" />
           Browser Anda tidak mendukung pemutaran video latar belakang.
         </video>
 
