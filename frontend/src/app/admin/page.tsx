@@ -98,12 +98,17 @@ export default function AdminDashboardPage() {
         )}
 
         {activeTab === 'orders' && (
-          <OrdersTable orders={orders} onRefresh={loadDashboardData} />
+          <OrdersTable
+            orders={orders}
+            currentAdmin={currentAdmin}
+            onRefresh={loadDashboardData}
+          />
         )}
 
         {activeTab === 'status' && (
           <OrdersTable
             orders={orders}
+            currentAdmin={currentAdmin}
             onRefresh={loadDashboardData}
             focusStatusMode
           />

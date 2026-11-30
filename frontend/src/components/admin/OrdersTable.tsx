@@ -9,12 +9,15 @@ import {
   Filter,
   RefreshCw,
   CheckCircle2,
+  Trash2,
+  Loader2,
 } from 'lucide-react';
-import { OrderItem, OrderStatus } from '@/types';
+import { AdminUser, OrderItem, OrderStatus } from '@/types';
 import { buildGoogleMapsPinUrl, buildWhatsAppUrl, secureFetch } from '@/utils/security';
 
 interface OrdersTableProps {
   orders: OrderItem[];
+  currentAdmin: AdminUser;
   onRefresh: () => Promise<void>;
   focusStatusMode?: boolean;
 }
@@ -23,13 +26,17 @@ const STATUS_OPTIONS: OrderStatus[] = ['Menunggu', 'Diproses', 'Selesai'];
 
 export default function OrdersTable({
   orders,
+  currentAdmin,
   onRefresh,
   focusStatusMode = false,
 }: OrdersTableProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const isSuperAdmin = currentAdmin.role === 'super_admin';
 
   const handleStatusChange = async (orderId: string, newStatus: OrderStatus) => {
     try {
@@ -51,6 +58,34 @@ export default function OrdersTable({
       alert(msg);
     } finally {
       setUpdatingId(null);
+    }
+  };
+
+  const handleDeleteOrder = async (order: OrderItem) => {
+    if (!isSuperAdmin) return;
+    const confirmed = window.confirm(
+      `Apakah Anda yakin ingin menghapus pesanan ${order.orderCode} atas nama "${order.fullName}"? Tindakan ini tidak dapat dibatalkan.`
+    );
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(order.id);
+      setToastMessage(null);
+      const res = await secureFetch(`/api/orders/${order.id}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Gagal menghapus pesanan.');
+      }
+      setToastMessage(data.message || `Pesanan ${order.orderCode} berhasil dihapus.`);
+      await onRefresh();
+      setTimeout(() => setToastMessage(null), 3500);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Gagal menghapus pesanan.';
+      alert(msg);
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -145,6 +180,7 @@ export default function OrdersTable({
                 <th className="py-4 px-5">Luas Lahan</th>
                 <th className="py-4 px-5">Titik Koordinat (Google Maps)</th>
                 <th className="py-4 px-5">Status Pesanan</th>
+                {isSuperAdmin && <th className="py-4 px-5 text-right">Aksi</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
@@ -236,12 +272,32 @@ export default function OrdersTable({
                       ))}
                     </select>
                   </td>
+
+                  {/* Tombol Hapus Khusus Super Admin */}
+                  {isSuperAdmin && (
+                    <td className="py-4 px-5 align-top text-right whitespace-nowrap">
+                      <button
+                        type="button"
+                        disabled={deletingId === order.id}
+                        onClick={() => handleDeleteOrder(order)}
+                        title="Hapus pesanan ini (Khusus Admin Utama)"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        {deletingId === order.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-3.5 h-3.5" />
+                        )}
+                        <span>Hapus</span>
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
 
               {filteredOrders.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-500">
+                  <td colSpan={isSuperAdmin ? 7 : 6} className="py-12 text-center text-slate-500">
                     Tidak ada data pesanan yang sesuai dengan pencarian/filter.
                   </td>
                 </tr>
