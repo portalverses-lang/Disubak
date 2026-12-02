@@ -14,8 +14,8 @@ interface BaliHealthMapProps {
 
 type MapStyle = 'hybrid' | 'street';
 
-const BALI_CENTER: [number, number] = [-8.4095, 115.1889];
-const BALI_DEFAULT_ZOOM = 10;
+const BALI_CENTER: [number, number] = [-8.4095, 115.22];
+const BALI_DEFAULT_ZOOM = 11;
 
 function escapeHtml(str: string): string {
   return String(str || '')
@@ -147,9 +147,9 @@ export default function BaliHealthMap({
         }
       ).addTo(tileGroup);
     } else {
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        maxZoom: 18,
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19,
       }).addTo(tileGroup);
     }
   }, [mapStyle]);
