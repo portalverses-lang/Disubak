@@ -28,8 +28,8 @@ export function formatWhatsAppNumber(rawPhone: string): string {
 export function buildWhatsAppUrl(phone: string, customerName?: string, orderCode?: string): string {
   const formattedPhone = formatWhatsAppNumber(phone);
   const message = customerName
-    ? `Halo Bapak/Ibu ${customerName}, kami dari Tim Operasional Disubak ingin mengonfirmasi pesanan penyemprotan lahan Anda${orderCode ? ` (${orderCode})` : ''}.`
-    : 'Halo, kami dari Tim Operasional Disubak.';
+    ? `Halo Bapak/Ibu ${customerName}, kami dari Tim Operasional DiSubak ingin mengonfirmasi pesanan penyemprotan lahan Anda${orderCode ? ` (${orderCode})` : ''}.`
+    : 'Halo, kami dari Tim Operasional DiSubak.';
   return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
 }
 
@@ -55,7 +55,7 @@ export function buildProductWhatsAppUrl(
   phone = '6281288009900'
 ): string {
   const formattedPhone = formatWhatsAppNumber(phone);
-  const message = `Halo Admin Disubak, saya tertarik memesan produk *${productName}* (${formatRupiah(price)} / ${unit}). Mohon informasi ketersediaan dan cara pemesanannya.`;
+  const message = `Halo Admin DiSubak, saya tertarik memesan produk *${productName}* (${formatRupiah(price)} / ${unit}). Mohon informasi ketersediaan dan cara pemesanannya.`;
   return `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
 }
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, CheckCircle2, Sprout, Timer, Shield } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Building2, Sprout, Timer, Map, Shield } from 'lucide-react';
 
 interface HeroSectionProps {
   onOpenBookingModal: () => void;
@@ -35,14 +36,14 @@ export default function HeroSection({ onOpenBookingModal }: HeroSectionProps) {
       {/* Konten Utama Hero dalam Kartu Kaca Putih Elegan (Tema Hijau & Putih Tajam) */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-2xl shadow-emerald-950/15 px-6 py-10 sm:px-12 sm:py-12">
-          {/* Badge Teknologi */}
+          {/* Badge Ekosistem Digital Subak */}
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
             <Sprout className="w-4 h-4 text-emerald-600 animate-pulse" />
-            <span>Teknologi Drone Pertanian Presisi Generasi Terbaru</span>
+            <span>DiSubak (Digital Subak) &bull; Ekosistem Pertanian Presisi Bali</span>
           </div>
 
-          {/* Headline Menarik tentang Revolusi Pertanian dengan Drone */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.12]">
+          {/* Headline Utama: Drone Penyemprot sebagai Pintu Masuk Riil + Ekosistem */}
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.12]">
             Revolusi Pertanian Modern dengan{' '}
             <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 bg-clip-text text-transparent">
               Drone Penyemprot
@@ -50,18 +51,20 @@ export default function HeroSection({ onOpenBookingModal }: HeroSectionProps) {
             Lahan Berpresisi Tinggi
           </h1>
 
-          {/* Subheadline */}
+          {/* Subheadline: Solusi Menyeluruh Budidaya hingga Pasca Panen + Yarnen B2B Subak */}
           <p className="mt-5 text-base sm:text-lg text-slate-700 max-w-3xl mx-auto leading-relaxed font-normal">
-            Semprot pupuk cair dan pestisida secara merata ke seluruh sudut lahan dalam hitungan menit.
-            Lebih hemat biaya, nihil paparan bahan kimia bagi petani, dan dilengkapi program
+            Mulai dari layanan drone sprayer presisi yang bisa langsung dipesan, hingga{' '}
+            <strong className="text-slate-900">Peta Kesehatan Tanaman Bali</strong>, rekomendasi
+            pemupukan &amp; pengendalian hama-penyakit untuk keberlanjutan budidaya sampai pasca
+            panen. Tersedia fasilitas
             <br />
             <span className="text-emerald-700 font-semibold underline decoration-emerald-500/60 underline-offset-4 whitespace-nowrap">
-              Bayar Setelah Panen
+              Yarnen (Bayar Setelah Panen) B2B via Manajemen Subak
             </span>
             .
           </p>
 
-          {/* Tombol Besar & Menonjol: "Pesan Sekarang" (Call to Action) */}
+          {/* Tombol Call to Action */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               type="button"
@@ -72,12 +75,13 @@ export default function HeroSection({ onOpenBookingModal }: HeroSectionProps) {
               <ArrowRight className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1.5" />
             </button>
 
-            <a
-              href="#keunggulan"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 sm:py-5 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-semibold text-base sm:text-lg border border-emerald-200 shadow-sm hover:border-emerald-300 transition-all"
+            <Link
+              href="/peta-kesehatan"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 sm:py-5 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-semibold text-base sm:text-lg border border-emerald-200 shadow-sm hover:border-emerald-300 transition-all"
             >
-              Lihat Keunggulan Kami
-            </a>
+              <Map className="w-5 h-5 text-emerald-600" />
+              <span>Peta Kesehatan Bali</span>
+            </Link>
           </div>
 
           {/* Highlight Indikator Kepercayaan */}
@@ -88,17 +92,17 @@ export default function HeroSection({ onOpenBookingModal }: HeroSectionProps) {
               </div>
               <div className="text-left">
                 <p className="text-lg font-extrabold text-slate-900">10-15 Menit / Ha</p>
-                <p className="text-xs text-slate-500">60x Lebih Cepat dari Manual</p>
+                <p className="text-xs text-slate-500">Drone Sprayer 60x Lebih Cepat</p>
               </div>
             </div>
 
             <div className="flex items-center justify-center gap-3.5 bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm">
               <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                <CheckCircle2 className="w-6 h-6" />
+                <Building2 className="w-6 h-6" />
               </div>
               <div className="text-left">
-                <p className="text-lg font-extrabold text-slate-900">Bayar Pasca Panen</p>
-                <p className="text-xs text-slate-500">Ringankan Arus Kas Petani</p>
+                <p className="text-lg font-extrabold text-slate-900">Yarnen B2B Subak</p>
+                <p className="text-xs text-slate-500">Via Manajemen Subak (Non-B2C)</p>
               </div>
             </div>
 
@@ -107,8 +111,8 @@ export default function HeroSection({ onOpenBookingModal }: HeroSectionProps) {
                 <Shield className="w-6 h-6" />
               </div>
               <div className="text-left">
-                <p className="text-lg font-extrabold text-slate-900">100% Presisi GPS</p>
-                <p className="text-xs text-slate-500">Terkoneksi Titik Koordinat Lahan</p>
+                <p className="text-lg font-extrabold text-slate-900">Data Real-Time Bali</p>
+                <p className="text-xs text-slate-500">Peta Kesehatan &amp; Rekomendasi</p>
               </div>
             </div>
           </div>

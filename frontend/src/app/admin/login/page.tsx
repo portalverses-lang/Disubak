@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
           <div className="mb-6 pb-5 border-b border-emerald-100">
             <DisubakLogo size="md" subtitle="Portal Login Admin" />
             <p className="text-xs text-slate-500 mt-2">
-              Disubak Smart Agriculture Solutions &bull; Control Center
+              DiSubak (Digital Subak) &bull; Control Center
             </p>
           </div>
 
@@ -133,7 +133,7 @@ export default function AdminLoginPage() {
           {/* Catatan Keamanan Resmi */}
           <div className="mt-6 pt-5 border-t border-emerald-100 flex items-center gap-2 text-xs text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Akses terbatas khusus pengelola resmi Disubak.</span>
+            <span>Akses terbatas khusus pengelola resmi DiSubak.</span>
           </div>
         </div>
       </div>

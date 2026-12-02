@@ -147,7 +147,7 @@ export default function BookingForm({ isModal = false, onSuccessOrder }: Booking
         </div>
         <h3 className="text-2xl font-extrabold text-slate-900 mb-2">Pesanan Berhasil Dikirim!</h3>
         <p className="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-6">
-          Terima kasih! Tim pilot drone Disubak telah menerima titik koordinat lahan Anda dan akan
+          Terima kasih! Tim pilot drone DiSubak telah menerima titik koordinat lahan Anda dan akan
           segera menghubungi Anda melalui WhatsApp.
         </p>
         <div className="inline-block px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 mb-6">

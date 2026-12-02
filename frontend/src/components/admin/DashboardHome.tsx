@@ -34,7 +34,7 @@ export default function DashboardHome({ stats, orders, onNavigateTab }: Dashboar
             Beranda Ringkasan Operasional
           </h2>
           <p className="text-sm text-slate-500 mt-1">
-            Statistik pemesanan penyemprotan drone lahan pertanian Disubak secara real-time.
+            Statistik pemesanan penyemprotan drone lahan pertanian DiSubak secara real-time.
           </p>
         </div>
 

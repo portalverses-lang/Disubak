@@ -168,7 +168,7 @@ export default function AdminManagement({ currentAdmin }: AdminManagementProps) 
             Pengaturan Akun &amp; Manajemen Admin
           </h2>
           <p className="text-sm text-slate-500 mt-1">
-            Manajemen CRUD (Create, Read, Update, Delete) hak akses pengelola sistem Disubak.
+            Manajemen CRUD (Create, Read, Update, Delete) hak akses pengelola sistem DiSubak.
           </p>
         </div>
 

@@ -1,13 +1,15 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import {
-  Clock,
-  Wallet,
-  Wheat,
   Crosshair,
+  Map,
+  FlaskConical,
+  Building2,
   ShieldPlus,
-  Leaf,
+  Activity,
+  ArrowRight,
   LucideIcon,
 } from 'lucide-react';
 
@@ -21,51 +23,51 @@ interface FeatureItem {
 
 const FEATURES: FeatureItem[] = [
   {
-    title: 'Efisiensi Waktu',
+    title: 'Drone Penyemprot Presisi',
     description:
-      'Penyemprotan selesai dalam hitungan menit, bukan hari. Menghemat waktu kerja secara drastis.',
-    icon: Clock,
+      'Pintu masuk layanan riil yang bisa langsung dipesan. Penyemprotan selesai dalam 10–15 menit/Ha secara merata dengan takaran pas untuk sawah, kebun kopi, dan jeruk.',
+    icon: Crosshair,
     badge: '60x Lebih Cepat',
     accent: 'from-emerald-50/90 to-white',
   },
   {
-    title: 'Hemat Biaya',
+    title: 'Peta Kesehatan Tanaman Bali',
     description:
-      'Biaya operasional lebih rendah dibandingkan metode manual dengan hasil yang lebih maksimal.',
-    icon: Wallet,
-    badge: 'Hemat s/d 40%',
+      'Pemantauan kondisi kesehatan lahan pertanian per wilayah Subak di Bali secara visual untuk mendeteksi stres tanaman dan potensi serangan hama lebih dini.',
+    icon: Map,
+    badge: 'Digital Subak Map',
     accent: 'from-teal-50/80 to-white',
   },
   {
-    title: 'Bayar Setelah Panen',
+    title: 'Rekomendasi Pemupukan & Hama',
     description:
-      'Sistem pembayaran fleksibel yang berpihak pada petani. Anda bisa membayar setelah masa panen tiba.',
-    icon: Wheat,
-    badge: 'Pro-Petani',
+      'Panduan dosis pemupukan tepat guna dan strategi pengendalian hama-penyakit (OPT) yang terukur agar biaya budidaya lebih hemat dan hasil panen meningkat.',
+    icon: FlaskConical,
+    badge: 'Budidaya Presisi',
     accent: 'from-emerald-50/70 to-white',
   },
   {
-    title: 'Presisi Tinggi & Merata',
+    title: 'Fasilitas Yarnen (B2B Subak)',
     description:
-      'Teknologi drone memastikan setiap sudut lahan terkena semprotan pupuk/pestisida dengan takaran yang pas.',
-    icon: Crosshair,
-    badge: 'Radar & RTK GPS',
+      'Skema pembayaran pasca panen (Yarnen) yang disalurkan secara B2B melalui Manajemen Subak / Kelompok Tani — bukan langsung ke petani perorangan (B2C).',
+    icon: Building2,
+    badge: 'Khusus B2B Subak',
     accent: 'from-emerald-50/90 to-white',
   },
   {
-    title: 'Aman bagi Petani',
+    title: 'Aman & Ramah Ekosistem',
     description:
-      'Nihil risiko paparan bahan kimia secara langsung, menjaga kesehatan Anda dan pekerja.',
+      'Menghilangkan risiko paparan bahan kimia langsung bagi petani, menghemat penggunaan air hingga 90%, dan menjaga kelestarian tanah serta aliran irigasi Subak.',
     icon: ShieldPlus,
-    badge: 'Zero Chemical Exposure',
+    badge: 'Sustainability',
     accent: 'from-teal-50/80 to-white',
   },
   {
-    title: 'Ramah Lingkungan',
+    title: 'Data Real-Time & Pasca Panen',
     description:
-      'Penggunaan cairan yang lebih terukur mengurangi limbah kimia ke tanah dan sumber air sekitar.',
-    icon: Leaf,
-    badge: 'Hemat Air 90%',
+      'Menyediakan intelijen data kesehatan tanaman real-time bagi mitra agribisnis, koperasi, dan institusi untuk menopang ketahanan pangan dari budidaya hingga pasca panen.',
+    icon: Activity,
+    badge: 'Real-Time Agro Data',
     accent: 'from-emerald-50/70 to-white',
   },
 ];
@@ -84,19 +86,21 @@ export default function FeaturesGrid() {
         {/* Header Seksi */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-widest mb-4">
-            Keunggulan Layanan Kami
+            Ekosistem &amp; Keunggulan DiSubak
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
-            Mengapa Ribuan Petani Beralih ke{' '}
-            <span className="text-emerald-600">Drone Disubak?</span>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
+            Lebih dari Sekadar Drone:{' '}
+            <span className="text-emerald-600">Solusi Utuh Pertanian Bali</span>
           </h2>
           <p className="mt-4 text-slate-600 text-base sm:text-lg">
-            Solusi penyemprotan modern yang menggabungkan kecepatan teknologi otonom dengan skema
-            pembiayaan yang bersahabat bagi petani Indonesia.
+            <strong>DiSubak (Digital Subak)</strong> menjawab persoalan inti petani dari hulu
+            budidaya hingga pasca panen — menggabungkan layanan drone sprayer, pemetaan kesehatan
+            tanaman real-time, rekomendasi pemupukan &amp; hama, serta kemitraan B2B Manajemen
+            Subak.
           </p>
         </div>
 
-        {/* Grid 6 Keunggulan */}
+        {/* Grid 6 Pilar Ekosistem */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {FEATURES.map((item) => {
             const IconComponent = item.icon;
@@ -114,7 +118,7 @@ export default function FeaturesGrid() {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-emerald-700 transition-colors">
+                <h3 className="font-display text-xl font-bold text-slate-900 mb-3 group-hover:text-emerald-700 transition-colors">
                   {item.title}
                 </h3>
 
@@ -124,6 +128,39 @@ export default function FeaturesGrid() {
               </div>
             );
           })}
+        </div>
+
+        {/* Banner Ajakan Eksplorasi Peta Kesehatan Bali & Produk */}
+        <div className="mt-14 rounded-3xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 p-8 sm:p-10 text-white shadow-xl shadow-emerald-700/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
+              Monitoring Real-Time &amp; Kemitraan Data B2B
+            </span>
+            <h3 className="font-display text-2xl sm:text-3xl font-extrabold">
+              Lihat Peta Kesehatan Tanaman Bali &amp; Rekomendasi Budidaya
+            </h3>
+            <p className="text-emerald-50 text-sm sm:text-base leading-relaxed">
+              Pantau indeks kesehatan lahan per wilayah Subak di Bali, cek rekomendasi pemupukan
+              &amp; pengendalian hama, atau ajukan akses data real-time untuk mitra B2B dan
+              Manajemen Subak.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              href="/peta-kesehatan"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-extrabold text-sm shadow-md transition-all"
+            >
+              <Map className="w-4 h-4 text-emerald-600" />
+              <span>Buka Peta Kesehatan</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/produk"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-800/40 hover:bg-emerald-800/60 text-white border border-white/25 font-bold text-sm transition-all"
+            >
+              <span>Katalog Produk</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

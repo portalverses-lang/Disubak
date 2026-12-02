@@ -11,7 +11,7 @@ interface DisubakLogoProps {
 
 const SIZE_MAP = {
   sm: { box: 'w-9 h-9', title: 'text-lg', sub: 'text-[10px]' },
-  md: { box: 'w-11 h-11', title: 'text-xl', sub: 'text-[10px]' },
+  md: { box: 'w-11 h-11', title: 'text-[22px]', sub: 'text-[10px]' },
   lg: { box: 'w-12 h-12', title: 'text-2xl', sub: 'text-[11px]' },
 };
 
@@ -67,7 +67,6 @@ export default function DisubakLogo({
           />
 
           {/* Precision Agro-Drone Silhouette (upper) */}
-          {/* Rotor arcs */}
           <path
             d="M15 20.5C15 18.8 17.5 17.5 21 17.5C24.5 17.5 27 18.8 27 20.5"
             stroke="#d1fae5"
@@ -80,7 +79,6 @@ export default function DisubakLogo({
             strokeWidth="2.2"
             strokeLinecap="round"
           />
-          {/* Drone arms */}
           <path
             d="M21 20.5L28 26.5H36L43 20.5"
             stroke="#ffffff"
@@ -88,12 +86,10 @@ export default function DisubakLogo({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Central leaf-shaped drone core */}
           <path
             d="M32 15.5C34.8 18.4 36.2 21.8 35.4 25.4C34.4 27.1 33.2 28.2 32 29C30.8 28.2 29.6 27.1 28.6 25.4C27.8 21.8 29.2 18.4 32 15.5Z"
             fill="#ffffff"
           />
-          {/* Precision micro-droplets */}
           <circle cx="26.5" cy="31.5" r="1.4" fill="#a7f3d0" />
           <circle cx="32" cy="33" r="1.5" fill="#ffffff" />
           <circle cx="37.5" cy="31.5" r="1.4" fill="#a7f3d0" />
@@ -122,15 +118,17 @@ export default function DisubakLogo({
         </svg>
       </div>
 
-      {/* Wordmark */}
+      {/* Wordmark: DiSubak (Digital Subak) dengan font display Outfit */}
       {showText && (
         <div className="leading-none">
-          <span className={`${s.title} font-extrabold tracking-tight text-slate-900 block`}>
-            DI<span className="text-emerald-600">SUBAK</span>
+          <span
+            className={`${s.title} font-display font-extrabold tracking-tight text-slate-900 block`}
+          >
+            Di<span className="text-emerald-600">Subak</span>
           </span>
           {subtitle && (
             <span
-              className={`${s.sub} text-emerald-700/80 font-semibold tracking-wider uppercase block mt-1`}
+              className={`${s.sub} text-emerald-700/85 font-semibold tracking-wider uppercase block mt-1`}
             >
               {subtitle}
             </span>

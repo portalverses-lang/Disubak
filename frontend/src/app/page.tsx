@@ -44,7 +44,9 @@ export default function LandingPage() {
                   Cukup isi data diri, satuan luas lahan (Meter Persegi, Are, Hektar, Ru, atau
                   Tumbak), lalu tekan tombol{' '}
                   <strong className="text-emerald-700">&ldquo;Dapatkan Lokasi Saya&rdquo;</strong>{' '}
-                  agar tim pilot drone Disubak mengetahui titik koordinat GPS presisi sawah/kebun Anda.
+                  agar tim pilot drone DiSubak mengetahui titik koordinat GPS presisi sawah/kebun Anda.
+                  Untuk pengajuan fasilitas <strong>Yarnen (Bayar Pasca Panen)</strong>, koordinasi
+                  dilakukan secara <strong>B2B melalui Manajemen Subak</strong>.
                 </p>
 
                 <div className="space-y-4 pt-2">

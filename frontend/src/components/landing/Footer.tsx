@@ -12,10 +12,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-emerald-100">
           {/* Brand */}
           <div className="space-y-4">
-            <DisubakLogo size="md" subtitle="Smart Agriculture Solutions" />
+            <DisubakLogo size="md" subtitle="Digital Subak • Smart Agriculture" />
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-              Solusi pertanian modern terpadu: layanan penyemprotan lahan menggunakan drone presisi
-              tinggi serta penyediaan pupuk, nutrisi tanaman, dan sarana pertanian berkualitas.
+              <strong>DiSubak (Digital Subak)</strong> adalah ekosistem pertanian modern dari
+              budidaya hingga pasca panen: jasa drone sprayer presisi, produk pertanian, peta
+              kesehatan tanaman Bali real-time, serta kemitraan Yarnen B2B melalui Manajemen Subak.
             </p>
           </div>
 
@@ -36,8 +37,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/peta-kesehatan"
+                  className="hover:text-emerald-600 transition-colors font-medium"
+                >
+                  Peta Kesehatan Tanaman Bali
+                </Link>
+              </li>
+              <li>
                 <a href="/#keunggulan" className="hover:text-emerald-600 transition-colors">
-                  6 Keunggulan Layanan Kami
+                  Ekosistem &amp; Keunggulan DiSubak
                 </a>
               </li>
               <li>
@@ -60,7 +69,7 @@ export default function Footer() {
           {/* Kontak Operasional */}
           <div>
             <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">
-              Pusat Layanan Disubak
+              Pusat Layanan DiSubak
             </h4>
             <div className="space-y-3 text-sm">
               <p className="flex items-start gap-2.5">
@@ -69,14 +78,23 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Hotline Petani: +62 812-8800-9900 (24 Jam)</span>
+                <span>Hotline Petani &amp; Subak: +62 812-8800-9900 (24 Jam)</span>
               </p>
             </div>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} Disubak Smart Agriculture Solutions. Hak Cipta Dilindungi.</p>
+          <div className="text-center sm:text-left space-y-1">
+            <p>
+              &copy; {new Date().getFullYear()} <strong>DiSubak</strong> (Digital Subak). Hak Cipta
+              Dilindungi.
+            </p>
+            <p className="text-emerald-700 font-semibold">
+              Powered by <span className="font-extrabold tracking-wide">UNIAGROS</span> (Universal
+              Agro Solutions)
+            </p>
+          </div>
           <p>Dilengkapi Proteksi Keamanan CSRF, Sanitasi XSS, &amp; Geolocation HTTPS</p>
         </div>
       </div>

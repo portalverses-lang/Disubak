@@ -11,6 +11,7 @@ import {
   Home,
   Award,
   ClipboardList,
+  Map,
 } from 'lucide-react';
 import DisubakLogo from '@/components/brand/DisubakLogo';
 
@@ -25,6 +26,7 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
 
   const isHome = pathname === '/';
   const isProducts = pathname === '/produk';
+  const isMap = pathname === '/peta-kesehatan';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,14 +44,14 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
           : 'bg-white/85 backdrop-blur-md border-b border-emerald-100/70 py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <Link href="/" className="group focus:outline-none">
-          <DisubakLogo size="md" subtitle="Smart Agriculture Solutions" />
+        <Link href="/" className="group focus:outline-none shrink-0">
+          <DisubakLogo size="md" subtitle="Digital Subak • Smart Agriculture" />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-semibold text-slate-700">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-semibold text-slate-700">
           <Link
             href="/"
             className={`inline-flex items-center gap-1.5 transition-colors ${
@@ -62,27 +64,34 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
           <Link
             href="/produk"
             className={`inline-flex items-center gap-1.5 transition-colors ${
-              isProducts
-                ? 'text-emerald-600 font-bold'
-                : 'hover:text-emerald-600'
+              isProducts ? 'text-emerald-600 font-bold' : 'hover:text-emerald-600'
             }`}
           >
             <Package className="w-4 h-4 text-emerald-600" />
             Produk
+          </Link>
+          <Link
+            href="/peta-kesehatan"
+            className={`inline-flex items-center gap-1.5 transition-colors ${
+              isMap ? 'text-emerald-600 font-bold' : 'hover:text-emerald-600'
+            }`}
+          >
+            <Map className="w-4 h-4 text-emerald-600" />
+            Peta Bali
           </Link>
           <a
             href="/#keunggulan"
             className="inline-flex items-center gap-1.5 hover:text-emerald-600 transition-colors"
           >
             <Award className="w-4 h-4 text-emerald-600" />
-            Keunggulan Layanan
+            Keunggulan
           </a>
           <a
             href="/#form-pemesanan"
             className="inline-flex items-center gap-1.5 hover:text-emerald-600 transition-colors"
           >
             <ClipboardList className="w-4 h-4 text-emerald-600" />
-            Formulir Pesanan
+            Pemesanan
           </a>
           <Link
             href="/admin"
@@ -94,7 +103,7 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={onOpenBookingModal}
@@ -108,7 +117,7 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+          className="lg:hidden p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
           aria-label="Toggle Menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -117,7 +126,7 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-emerald-100 px-4 pt-4 pb-6 space-y-3 shadow-lg">
+        <div className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-emerald-100 px-4 pt-4 pb-6 space-y-3 shadow-lg">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
@@ -137,6 +146,16 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
           >
             <Package className="w-4 h-4 text-emerald-600" />
             Produk
+          </Link>
+          <Link
+            href="/peta-kesehatan"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center gap-2 py-2 font-semibold ${
+              isMap ? 'text-emerald-600' : 'text-slate-700 hover:text-emerald-600'
+            }`}
+          >
+            <Map className="w-4 h-4 text-emerald-600" />
+            Peta Kesehatan Bali
           </Link>
           <a
             href="/#keunggulan"

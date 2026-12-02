@@ -47,7 +47,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 Formulir Pesan Sekarang
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
-                Isi detail lahan &amp; ambil titik GPS lokasi Anda untuk penjadwalan drone Disubak
+                Isi detail lahan &amp; ambil titik GPS lokasi Anda untuk penjadwalan drone DiSubak
               </p>
             </div>
           </div>

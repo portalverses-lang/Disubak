@@ -81,9 +81,9 @@ export default function ProductsPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-widest mb-4">
               <Sprout className="w-3.5 h-3.5 text-emerald-600" />
-              Disubak Smart Agriculture Solutions
+              DiSubak (Digital Subak) &bull; Smart Agriculture
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               Produk &amp; Layanan{' '}
               <span className="text-emerald-600">Pertanian Modern</span>
             </h1>
@@ -101,7 +101,7 @@ export default function ProductsPage() {
             <div className="flex items-center gap-2 mb-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
-                Layanan Utama Disubak
+                Layanan Utama DiSubak
               </span>
             </div>
 
@@ -148,10 +148,10 @@ export default function ProductsPage() {
                   </h2>
 
                   <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Penyemprotan pupuk cair dan pestisida secara merata ke seluruh sudut lahan
-                    sawah, kebun kopi, maupun kebun jeruk menggunakan teknologi drone pertanian
-                    presisi. Lebih cepat, hemat cairan hingga 90%, aman bagi petani, dan tersedia
-                    skema pembayaran <strong>Bayar Setelah Panen</strong>.
+                    Pintu masuk layanan riil DiSubak untuk penyemprotan pupuk cair dan pestisida
+                    secara merata pada sawah, kebun kopi, maupun kebun jeruk menggunakan drone
+                    pertanian presisi. Lebih cepat, hemat cairan hingga 90%, aman bagi petani, serta
+                    tersedia fasilitas <strong>Yarnen (Bayar Setelah Panen) khusus B2B melalui Manajemen Subak</strong>.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -165,7 +165,7 @@ export default function ProductsPage() {
                     </div>
                     <div className="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
                       <Wheat className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span className="text-xs font-bold text-slate-800">Bayar Pasca Panen</span>
+                      <span className="text-xs font-bold text-slate-800">Yarnen B2B Subak</span>
                     </div>
                   </div>
                 </div>
