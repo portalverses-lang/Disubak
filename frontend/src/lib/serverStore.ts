@@ -5,6 +5,7 @@ import { cookies } from 'next/headers';
 import {
   AdminRole,
   AdminUser,
+  CropHealthPoint,
   LandUnitName,
   OrderItem,
   OrderStatus,
@@ -30,6 +31,7 @@ interface DatabaseSchema {
   admins: StoredAdmin[];
   orders: OrderItem[];
   products: ProductItem[];
+  cropHealthPoints: CropHealthPoint[];
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -128,6 +130,131 @@ export const DEFAULT_PRODUCTS: ProductItem[] = [
     isActive: true,
     createdAt: '2026-11-03T08:00:00.000Z',
     updatedAt: '2026-11-03T08:00:00.000Z',
+  },
+];
+
+export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
+  {
+    id: 'chp-puts-001',
+    dataType: 'puts',
+    locationName: 'Subak Jatiluwih (Blok Utara)',
+    regency: 'Kab. Tabanan',
+    commodity: 'Padi Sawah Terasering',
+    latitude: -8.36889,
+    longitude: 115.13111,
+    healthStatus: 'Sehat Optimal',
+    soilPh: '6.5 (Netral)',
+    nitrogenLevel: 'Sedang',
+    phosphorusLevel: 'Tinggi',
+    potassiumLevel: 'Sedang',
+    fertilizerRecommendation:
+      'Urea 200 kg/Ha, SP-36 50 kg/Ha, KCl 75 kg/Ha + Pupuk Organik Cair Subak Pro 2 L/Ha via drone sprayer.',
+    vulnerablePests: 'Wereng Batang Cokelat (WBC), Penggerek Batang Padi, Tikus Sawah',
+    notes: 'Kondisi kesuburan tanah sangat baik dengan irigasi Subak terjaga.',
+    createdAt: '2026-11-28T07:30:00.000Z',
+    updatedAt: '2026-11-28T07:30:00.000Z',
+  },
+  {
+    id: 'chp-puts-002',
+    dataType: 'puts',
+    locationName: 'Subak Tegallalang (Blok Tengah)',
+    regency: 'Kab. Gianyar',
+    commodity: 'Padi Sawah',
+    latitude: -8.43165,
+    longitude: 115.27928,
+    healthStatus: 'Perlu Pemupukan',
+    soilPh: '5.8 (Agak Masam)',
+    nitrogenLevel: 'Rendah',
+    phosphorusLevel: 'Sedang',
+    potassiumLevel: 'Rendah',
+    fertilizerRecommendation:
+      'Dolomit 300 kg/Ha untuk menaikkan pH, Urea 250 kg/Ha, KCl 100 kg/Ha, dan semprot nutrisi daun N-K via drone.',
+    vulnerablePests: 'Ulat Penggulung Daun, Walang Sangit, Penyakit Blas Daun',
+    notes: 'Defisiensi Nitrogen & Kalium ringan; perlu pemupukan susulan segera.',
+    createdAt: '2026-11-29T08:15:00.000Z',
+    updatedAt: '2026-11-29T08:15:00.000Z',
+  },
+  {
+    id: 'chp-puts-003',
+    dataType: 'puts',
+    locationName: 'Sentra Kebun Kintamani',
+    regency: 'Kab. Bangli',
+    commodity: 'Kopi Arabika & Jeruk Siam',
+    latitude: -8.24215,
+    longitude: 115.32584,
+    healthStatus: 'Waspada Hama',
+    soilPh: '5.6 (Agak Masam)',
+    nitrogenLevel: 'Sedang',
+    phosphorusLevel: 'Rendah',
+    potassiumLevel: 'Sedang',
+    fertilizerRecommendation:
+      'NPK 16-16-16 300 kg/Ha + SP-36 100 kg/Ha + penyemprotan biopestisida nabati & nutrisi Boron via drone.',
+    vulnerablePests: 'Penggerek Buah Kopi (PBKo), Kutu Daun Jeruk (Aphids), Lalat Buah',
+    notes: 'Terdeteksi populasi kutu daun meningkat pada blok jeruk dataran tinggi.',
+    createdAt: '2026-11-30T09:00:00.000Z',
+    updatedAt: '2026-11-30T09:00:00.000Z',
+  },
+  {
+    id: 'chp-ms-001',
+    dataType: 'multispectral',
+    locationName: 'Subak Mengwi (Blok Irigasi Barat)',
+    regency: 'Kab. Badung',
+    commodity: 'Padi Sawah Irigasi Teknis',
+    latitude: -8.54192,
+    longitude: 115.17265,
+    healthStatus: 'Sehat Optimal',
+    areaSize: '12.5 Hektar',
+    plantAgeHst: '52 HST',
+    ndviScore: '0.82',
+    photoUrl: '/videos/hero-disubak-poster.jpg',
+    fertilizerRecommendation:
+      'Kanopi hijau merata (NDVI 0.82). Cukup pemeliharaan Pupuk Organik Cair 1,5 L/Ha pada fase bunting.',
+    vulnerablePests: 'Wereng Cokelat, Walang Sangit (waspada menjelang fase masak susu)',
+    notes: 'Citra multispektral menunjukkan pertumbuhan vegetatif sangat seragam.',
+    createdAt: '2026-11-29T10:20:00.000Z',
+    updatedAt: '2026-11-29T10:20:00.000Z',
+  },
+  {
+    id: 'chp-ms-002',
+    dataType: 'multispectral',
+    locationName: 'Perkebunan Munduk & Busungbiu',
+    regency: 'Kab. Buleleng',
+    commodity: 'Kopi Robusta & Padi',
+    latitude: -8.26834,
+    longitude: 115.07642,
+    healthStatus: 'Perlu Pemupukan',
+    areaSize: '8.2 Hektar',
+    plantAgeHst: '38 HST',
+    ndviScore: '0.64',
+    photoUrl:
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+    fertilizerRecommendation:
+      'Area lereng timur menunjukkan indeks vegetasi sedang (0.64). Disarankan semprot nutrisi foliar presisi via drone.',
+    vulnerablePests: 'Karat Daun Kopi (Hemileia vastatrix), Penggerek Batang, Kutu Putih',
+    notes: 'Pengambilan foto multispektral dilakukan pukul 08.00 WITA saat langit cerah.',
+    createdAt: '2026-11-30T08:40:00.000Z',
+    updatedAt: '2026-11-30T08:40:00.000Z',
+  },
+  {
+    id: 'chp-ms-003',
+    dataType: 'multispectral',
+    locationName: 'Subak Sidemen (Lembah Timur)',
+    regency: 'Kab. Karangasem',
+    commodity: 'Padi Sawah Terasering',
+    latitude: -8.48124,
+    longitude: 115.44462,
+    healthStatus: 'Sehat Optimal',
+    areaSize: '6.4 Hektar',
+    plantAgeHst: '60 HST',
+    ndviScore: '0.79',
+    photoUrl:
+      'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80',
+    fertilizerRecommendation:
+      'Pertumbuhan generatif baik. Rekomendasi penyemprotan kalium cair untuk pengisian malai maksimal.',
+    vulnerablePests: 'Burung Pipit, Walang Sangit, Hawar Daun Bakteri (Kresek)',
+    notes: 'Siap koordinasi jadwal panen dan skema Yarnen B2B dengan pengurus Subak Sidemen.',
+    createdAt: '2026-12-01T07:50:00.000Z',
+    updatedAt: '2026-12-01T07:50:00.000Z',
   },
 ];
 
@@ -315,6 +442,7 @@ export function readDb(): DatabaseSchema {
         },
       ],
       products: DEFAULT_PRODUCTS,
+      cropHealthPoints: DEFAULT_CROP_HEALTH_POINTS,
     };
 
     fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf8');
@@ -323,16 +451,25 @@ export function readDb(): DatabaseSchema {
 
   const raw = fs.readFileSync(DB_FILE, 'utf8');
   const parsed = JSON.parse(raw) as Partial<DatabaseSchema>;
+  let needsWrite = false;
   if (!Array.isArray(parsed.products)) {
-    const migrated: DatabaseSchema = {
-      admins: parsed.admins || [],
-      orders: parsed.orders || [],
-      products: DEFAULT_PRODUCTS,
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(migrated, null, 2), 'utf8');
-    return migrated;
+    parsed.products = DEFAULT_PRODUCTS;
+    needsWrite = true;
   }
-  return parsed as DatabaseSchema;
+  if (!Array.isArray(parsed.cropHealthPoints)) {
+    parsed.cropHealthPoints = DEFAULT_CROP_HEALTH_POINTS;
+    needsWrite = true;
+  }
+  const normalized: DatabaseSchema = {
+    admins: parsed.admins || [],
+    orders: parsed.orders || [],
+    products: parsed.products,
+    cropHealthPoints: parsed.cropHealthPoints,
+  };
+  if (needsWrite) {
+    fs.writeFileSync(DB_FILE, JSON.stringify(normalized, null, 2), 'utf8');
+  }
+  return normalized;
 }
 
 export function writeDb(data: DatabaseSchema): void {

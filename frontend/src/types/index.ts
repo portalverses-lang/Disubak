@@ -74,4 +74,37 @@ export interface ProductItem {
   updatedAt: string;
 }
 
+export type CropHealthDataType = 'puts' | 'multispectral';
+
+export type CropHealthStatus = 'Sehat Optimal' | 'Perlu Pemupukan' | 'Waspada Hama';
+
+export type NutrientLevel = 'Rendah' | 'Sedang' | 'Tinggi';
+
+export interface CropHealthPoint {
+  id: string;
+  dataType: CropHealthDataType;
+  locationName: string;
+  regency: string;
+  commodity: string;
+  latitude: number;
+  longitude: number;
+  healthStatus: CropHealthStatus;
+  vulnerablePests: string;
+  // Khusus Data PUTS (Perangkat Uji Tanah Sawah)
+  soilPh?: string;
+  nitrogenLevel?: NutrientLevel | string;
+  phosphorusLevel?: NutrientLevel | string;
+  potassiumLevel?: NutrientLevel | string;
+  fertilizerRecommendation?: string;
+  // Khusus Data Multispektral / Indeks Vegetasi
+  areaSize?: string;
+  plantAgeHst?: string;
+  ndviScore?: string;
+  photoUrl?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+
 

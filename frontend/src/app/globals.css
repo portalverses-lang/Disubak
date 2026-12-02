@@ -11,3 +11,25 @@ body {
   color: #0f172a;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
+
+/* Custom Leaflet Tooltip styling untuk Peta Kesehatan Tanaman Bali */
+.disubak-map-tooltip {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 30px -6px rgba(6, 78, 59, 0.18) !important;
+  padding: 10px 12px !important;
+  color: #0f172a !important;
+  font-family: var(--font-jakarta), system-ui, sans-serif !important;
+  max-width: 280px !important;
+  white-space: normal !important;
+}
+
+.disubak-map-tooltip::before {
+  border-top-color: #a7f3d0 !important;
+}
+
+.leaflet-container {
+  font-family: var(--font-jakarta), system-ui, sans-serif !important;
+  z-index: 10 !important;
+}

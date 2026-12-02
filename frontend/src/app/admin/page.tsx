@@ -7,6 +7,7 @@ import AdminSidebar, { AdminTabKey } from '@/components/admin/AdminSidebar';
 import DashboardHome from '@/components/admin/DashboardHome';
 import OrdersTable from '@/components/admin/OrdersTable';
 import ProductManagement from '@/components/admin/ProductManagement';
+import CropHealthManagement from '@/components/admin/CropHealthManagement';
 import AdminManagement from '@/components/admin/AdminManagement';
 import { AdminUser, OrderItem, OrderStats } from '@/types';
 import { secureFetch } from '@/utils/security';
@@ -115,6 +116,8 @@ export default function AdminDashboardPage() {
         )}
 
         {activeTab === 'products' && <ProductManagement />}
+
+        {activeTab === 'crop_health' && <CropHealthManagement />}
 
         {activeTab === 'accounts' && (
           <AdminManagement currentAdmin={currentAdmin} />
