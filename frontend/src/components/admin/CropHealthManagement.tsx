@@ -84,6 +84,7 @@ export default function CropHealthManagement() {
   const [editingPoint, setEditingPoint] = useState<CropHealthPoint | null>(null);
   const [dataType, setDataType] = useState<CropHealthDataType>('puts');
   const [locationName, setLocationName] = useState('');
+  const [district, setDistrict] = useState('');
   const [regency, setRegency] = useState('Kab. Tabanan');
   const [commodity, setCommodity] = useState('Padi Sawah');
   const [latitude, setLatitude] = useState('');
@@ -138,6 +139,7 @@ export default function CropHealthManagement() {
     setEditingPoint(null);
     setDataType(type);
     setLocationName('');
+    setDistrict('');
     setRegency('Kab. Tabanan');
     setCommodity('Padi Sawah');
     setLatitude('');
@@ -164,6 +166,7 @@ export default function CropHealthManagement() {
     setEditingPoint(pt);
     setDataType(pt.dataType);
     setLocationName(pt.locationName);
+    setDistrict(pt.district || '');
     setRegency(pt.regency);
     setCommodity(pt.commodity);
     setLatitude(String(pt.latitude));
@@ -235,6 +238,7 @@ export default function CropHealthManagement() {
         body: JSON.stringify({
           dataType,
           locationName: sanitizeClientText(locationName),
+          district: sanitizeClientText(district),
           regency,
           commodity: sanitizeClientText(commodity),
           latitude: latNum,
@@ -420,6 +424,8 @@ export default function CropHealthManagement() {
                       <td className="py-4 px-4 align-top">
                         <p className="font-bold text-slate-900">{pt.locationName}</p>
                         <p className="text-xs text-slate-500">
+                          {pt.district ? <strong className="text-emerald-700">{pt.district}</strong> : null}
+                          {pt.district ? ' • ' : ''}
                           {pt.regency} &bull; {pt.commodity}
                         </p>
                         <a
@@ -539,6 +545,8 @@ export default function CropHealthManagement() {
                       <td className="py-4 px-4 align-top">
                         <p className="font-bold text-slate-900">{pt.locationName}</p>
                         <p className="text-xs text-slate-500">
+                          {pt.district ? <strong className="text-emerald-700">{pt.district}</strong> : null}
+                          {pt.district ? ' • ' : ''}
                           {pt.regency} &bull; {pt.commodity}
                         </p>
                         <a
@@ -690,8 +698,8 @@ export default function CropHealthManagement() {
                 </button>
               </div>
 
-              {/* Lokasi, Kabupaten, Komoditas */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Lokasi, Kecamatan, Kabupaten */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Nama Lokasi / Subak <span className="text-emerald-600">*</span>
@@ -701,14 +709,28 @@ export default function CropHealthManagement() {
                     required
                     value={locationName}
                     onChange={(e) => setLocationName(e.target.value)}
-                    placeholder="Contoh: Subak Jatiluwih Blok Utara"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                    placeholder="Subak Jatiluwih"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Kabupaten / Kota (Bali)
+                    Kecamatan <span className="text-emerald-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={district}
+                    onChange={(e) => setDistrict(e.target.value)}
+                    placeholder="Contoh: Kec. Penebel"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Kabupaten / Kota
                   </label>
                   <select
                     value={regency}

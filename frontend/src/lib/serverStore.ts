@@ -14,6 +14,7 @@ import {
 } from '@/types';
 import { convertToSquareMeters } from '@/utils/landUnits';
 import { formatWhatsAppNumber } from '@/utils/security';
+import { DEFAULT_CROP_HEALTH_POINTS } from '@/lib/baliCropHealthSeed';
 
 const JWT_SECRET =
   process.env.JWT_SECRET || 'disubak_super_secret_jwt_key_change_in_production_2026_secure';
@@ -150,216 +151,6 @@ export const DEFAULT_PRODUCTS: ProductItem[] = [
     isActive: true,
     createdAt: '2026-11-03T08:00:00.000Z',
     updatedAt: '2026-11-03T08:00:00.000Z',
-  },
-];
-
-const SRC_PERMENTAN = {
-  label: 'Permentan No. 13/2022 (Dosis Pupuk NPK Sawah - JDIH BPK RI)',
-  url: 'https://peraturan.bpk.go.id/Details/227616/permentan-no-13-tahun-2022',
-};
-const SRC_DISTAN_BALI = {
-  label: 'Dinas Pertanian & Ketahanan Pangan Provinsi Bali (BPTPHBUN)',
-  url: 'https://distanpangan.baliprov.go.id/',
-};
-const SRC_BPS_BALI = {
-  label: 'BPS Provinsi Bali — Statistik Padi & Pertanian',
-  url: 'https://bali.bps.go.id/',
-};
-const SRC_KEMENTAN = {
-  label: 'Kementerian Pertanian RI — Panduan PUTS & Pemupukan Berimbang',
-  url: 'https://www.pertanian.go.id/',
-};
-const SRC_TANAMAN_PANGAN = {
-  label: 'Ditjen Tanaman Pangan Kementan RI — Perlindungan OPT Padi',
-  url: 'https://tanamanpangan.pertanian.go.id/',
-};
-const SRC_PERKEBUNAN = {
-  label: 'Ditjen Perkebunan Kementan RI — Budidaya & OPT Kopi',
-  url: 'https://ditjenbun.pertanian.go.id/',
-};
-const SRC_UNUD = {
-  label: 'Universitas Udayana — Riset Agroekoteknologi & Proteksi Tanaman Bali',
-  url: 'https://www.unud.ac.id/',
-};
-
-export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
-  {
-    id: 'chp-puts-001',
-    dataType: 'puts',
-    locationName: 'Subak Jatiluwih & Penebel',
-    regency: 'Kab. Tabanan',
-    commodity: 'Padi Sawah Terasering & Padi Merah',
-    latitude: -8.36889,
-    longitude: 115.13111,
-    healthStatus: 'Sehat Optimal',
-    soilPh: '6.4 (Netral)',
-    nitrogenLevel: 'Sedang',
-    phosphorusLevel: 'Tinggi',
-    potassiumLevel: 'Sedang',
-    fertilizerRecommendation:
-      'Pemupukan berimbang spesifik lokasi (Permentan 13/2022): Urea 200–250 kg/Ha, SP-36 50 kg/Ha, KCl 50–75 kg/Ha + pengembalian jerami/kompos & POC 2 L/Ha via drone sprayer.',
-    vulnerablePests: 'Tikus Sawah (Rattus argentiventer), Penggerek Batang Padi, Wereng Batang Cokelat (WBC)',
-    recommendedCrops: 'Padi Inpari 32, Padi Merah Lokal Jatiluwih, Kedelai (rotasi pasca panen)',
-    sources: [SRC_PERMENTAN, SRC_DISTAN_BALI, SRC_BPS_BALI],
-    notes: 'Lumbung padi utama Bali dengan irigasi Subak terjaga; pertahankan kadar C-organik melalui pengembalian jerami.',
-    createdAt: '2026-11-28T07:30:00.000Z',
-    updatedAt: '2026-11-28T07:30:00.000Z',
-  },
-  {
-    id: 'chp-puts-002',
-    dataType: 'puts',
-    locationName: 'Subak Tegallalang & Tampaksiring',
-    regency: 'Kab. Gianyar',
-    commodity: 'Padi Sawah & Palawija',
-    latitude: -8.43165,
-    longitude: 115.27928,
-    healthStatus: 'Perlu Pemupukan',
-    soilPh: '5.8 (Agak Masam)',
-    nitrogenLevel: 'Rendah',
-    phosphorusLevel: 'Sedang',
-    potassiumLevel: 'Sedang',
-    fertilizerRecommendation:
-      'Aplikasi bahan organik/kompos 2 ton/Ha + Urea 250–300 kg/Ha, SP-36 75 kg/Ha, KCl 50–75 kg/Ha (sesuai acuan PUTS & BWD) serta semprot nutrisi daun N-K via drone.',
-    vulnerablePests: 'Penggerek Batang Padi, Hawar Daun Bakteri (Kresek), Penyakit Tungro, Walang Sangit',
-    recommendedCrops: 'Padi Inpari 32 / Ciherang, Jagung Manis, Kacang Tanah',
-    sources: [SRC_PERMENTAN, SRC_DISTAN_BALI, SRC_UNUD],
-    notes: 'Lahan sawah intensif memerlukan rehabilitasi C-organik dan pemupukan Nitrogen bertahap.',
-    createdAt: '2026-11-29T08:15:00.000Z',
-    updatedAt: '2026-11-29T08:15:00.000Z',
-  },
-  {
-    id: 'chp-puts-003',
-    dataType: 'puts',
-    locationName: 'Sentra Kopi & Jeruk Kintamani',
-    regency: 'Kab. Bangli',
-    commodity: 'Kopi Arabika Kintamani & Jeruk Siam',
-    latitude: -8.24215,
-    longitude: 115.32584,
-    healthStatus: 'Waspada Hama',
-    soilPh: '5.6 (Agak Masam)',
-    nitrogenLevel: 'Sedang',
-    phosphorusLevel: 'Rendah',
-    potassiumLevel: 'Sedang',
-    fertilizerRecommendation:
-      'NPK 16-16-16 300 kg/Ha + pupuk organik + nutrisi mikro Boron/Kalium foliar via drone. Kombinasikan agensia hayati Beauveria bassiana & Trichoderma sp. untuk PHT.',
-    vulnerablePests: 'Penggerek Buah Kopi (PBKo / Hypothenemus hampei), Lalat Buah (Bactrocera spp.), CVPD Jeruk & Blendok (Phytophthora sp.)',
-    recommendedCrops: 'Kopi Arabika Kintamani (IG), Jeruk Siam Bali, Bawang Merah Dataran Tinggi, Kubis',
-    sources: [SRC_PERKEBUNAN, SRC_DISTAN_BALI, SRC_UNUD],
-    notes: 'Wilayah sentra kopi & jeruk dataran tinggi; pendampingan PHT rutin untuk menekan PBKo dan CVPD jeruk.',
-    createdAt: '2026-11-30T09:00:00.000Z',
-    updatedAt: '2026-11-30T09:00:00.000Z',
-  },
-  {
-    id: 'chp-puts-004',
-    dataType: 'puts',
-    locationName: 'Subak Negara & Melaya',
-    regency: 'Kab. Jembrana',
-    commodity: 'Padi Sawah & Kakao/Kopi',
-    latitude: -8.35612,
-    longitude: 114.62245,
-    healthStatus: 'Perlu Pemupukan',
-    soilPh: '6.1 (Agak Masam–Netral)',
-    nitrogenLevel: 'Rendah',
-    phosphorusLevel: 'Tinggi',
-    potassiumLevel: 'Tinggi',
-    fertilizerRecommendation:
-      'Acuan resmi Permentan 13/2022 (Kec. Negara & Melaya): Opsi Tunggal Urea 350 kg/Ha, SP-36 50 kg/Ha, KCl 50 kg/Ha; atau Majemuk NPK Formula Khusus 250 kg/Ha + Urea 275 kg/Ha.',
-    vulnerablePests: 'Penggerek Batang Padi, Tikus Sawah, Penyakit Tungro, PBKo (pada sentra kopi)',
-    recommendedCrops: 'Padi Inpari 32 / Inpari 42, Kedelai, Kakao Fermentasi, Kopi Robusta',
-    sources: [SRC_PERMENTAN, SRC_BPS_BALI, SRC_TANAMAN_PANGAN],
-    notes: 'Dosis pemupukan mengacu langsung pada Lampiran Permentan RI No. 13 Tahun 2022 wilayah Kab. Jembrana.',
-    createdAt: '2026-12-01T08:00:00.000Z',
-    updatedAt: '2026-12-01T08:00:00.000Z',
-  },
-  {
-    id: 'chp-puts-005',
-    dataType: 'puts',
-    locationName: 'Subak Dawan & Banjarangkan',
-    regency: 'Kab. Klungkung',
-    commodity: 'Padi Sawah & Palawija',
-    latitude: -8.53478,
-    longitude: 115.40522,
-    healthStatus: 'Sehat Optimal',
-    soilPh: '6.3 (Netral)',
-    nitrogenLevel: 'Sedang',
-    phosphorusLevel: 'Sedang',
-    potassiumLevel: 'Tinggi',
-    fertilizerRecommendation:
-      'Pemupukan berimbang spesifik lokasi (Permentan 13/2022): Urea 250 kg/Ha, SP-36 75 kg/Ha, KCl 50 kg/Ha ditambah pupuk organik/jerami untuk efisiensi serapan hara.',
-    vulnerablePests: 'Penggerek Batang Padi, Tikus Sawah, Hawar Daun Bakteri (Kresek), Burung Pipit',
-    recommendedCrops: 'Padi Inpari 32, Kacang Hijau, Jagung Hibrida, Semangka',
-    sources: [SRC_PERMENTAN, SRC_DISTAN_BALI, SRC_TANAMAN_PANGAN],
-    notes: 'Irigasi Subak wilayah Klungkung dataran rendah mendukung pola tanam Padi–Padi–Palawija.',
-    createdAt: '2026-12-01T09:10:00.000Z',
-    updatedAt: '2026-12-01T09:10:00.000Z',
-  },
-  {
-    id: 'chp-ms-001',
-    dataType: 'multispectral',
-    locationName: 'Subak Mengwi & Abiansemal',
-    regency: 'Kab. Badung',
-    commodity: 'Padi Sawah Irigasi Teknis',
-    latitude: -8.54192,
-    longitude: 115.17265,
-    healthStatus: 'Sehat Optimal',
-    areaSize: '12.5 Hektar',
-    plantAgeHst: '52 HST',
-    ndviScore: '0.82',
-    photoUrl: '/videos/hero-disubak-poster.jpg',
-    fertilizerRecommendation:
-      'Kanopi hijau merata (NDVI 0.82). Cukup pemeliharaan Pupuk Organik Cair 1,5–2 L/Ha pada fase bunting via drone sprayer untuk menjaga bobot bulir.',
-    vulnerablePests: 'Tikus Sawah, Penggerek Batang Padi, Wereng Cokelat, Walang Sangit (fase masak susu)',
-    recommendedCrops: 'Padi Inpari 32, Padi Hibrida, Melon / Semangka (musim kemarau)',
-    sources: [SRC_DISTAN_BALI, SRC_BPS_BALI, SRC_KEMENTAN],
-    notes: 'Kawasan Subak strategis Sarbagita dengan kerapatan tajuk seragam berdasarkan pantauan citra vegetasi.',
-    createdAt: '2026-11-29T10:20:00.000Z',
-    updatedAt: '2026-11-29T10:20:00.000Z',
-  },
-  {
-    id: 'chp-ms-002',
-    dataType: 'multispectral',
-    locationName: 'Sentra Munduk, Busungbiu & Seririt',
-    regency: 'Kab. Buleleng',
-    commodity: 'Kopi Robusta, Jeruk & Padi',
-    latitude: -8.26834,
-    longitude: 115.07642,
-    healthStatus: 'Perlu Pemupukan',
-    areaSize: '8.2 Hektar',
-    plantAgeHst: '38 HST',
-    ndviScore: '0.64',
-    photoUrl:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
-    fertilizerRecommendation:
-      'Indeks vegetasi sedang (0.64) pada lahan lereng. Disarankan pemupukan foliar presisi via drone dan aplikasi Trichoderma sp. untuk mencegah jamur daun.',
-    vulnerablePests: 'Karat Daun Kopi (Hemileia vastatrix), Penggerek Buah Kopi (PBKo), Lalat Buah Jeruk',
-    recommendedCrops: 'Kopi Robusta Buleleng, Jeruk Keprok Tejakula, Cengkeh, Vanili, Padi Lahan Kering',
-    sources: [SRC_PERKEBUNAN, SRC_DISTAN_BALI, SRC_UNUD],
-    notes: 'Kontur perbukitan Buleleng sangat terbantu penyemprotan drone presisi dibanding semprot manual.',
-    createdAt: '2026-11-30T08:40:00.000Z',
-    updatedAt: '2026-11-30T08:40:00.000Z',
-  },
-  {
-    id: 'chp-ms-003',
-    dataType: 'multispectral',
-    locationName: 'Subak Sidemen & Rendang',
-    regency: 'Kab. Karangasem',
-    commodity: 'Padi Sawah Terasering & Salak',
-    latitude: -8.48124,
-    longitude: 115.44462,
-    healthStatus: 'Sehat Optimal',
-    areaSize: '6.4 Hektar',
-    plantAgeHst: '60 HST',
-    ndviScore: '0.79',
-    photoUrl:
-      'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80',
-    fertilizerRecommendation:
-      'Pertumbuhan generatif sehat (NDVI 0.79). Aplikasi kalium cair & pupuk hayati dosis pemeliharaan untuk pengisian malai optimal.',
-    vulnerablePests: 'Burung Pipit, Penggerek Batang Padi, Hawar Daun Bakteri (Kresek), PBKo (sentra kopi)',
-    recommendedCrops: 'Padi Lokal Bali, Salak Gula Pasir Karangasem, Cabai Merah, Kopi Arabika/Robusta',
-    sources: [SRC_DISTAN_BALI, SRC_PERMENTAN, SRC_BPS_BALI],
-    notes: 'Siap koordinasi pasca panen & kemitraan Yarnen B2B bersama pengurus Subak Sidemen.',
-    createdAt: '2026-12-01T07:50:00.000Z',
-    updatedAt: '2026-12-01T07:50:00.000Z',
   },
 ];
 
@@ -572,6 +363,10 @@ export function readDb(): DatabaseSchema {
       const def = defaultMap.get(pt.id);
       if (!def) return pt;
       const updated = { ...pt };
+      if (!updated.district && def.district) {
+        updated.district = def.district;
+        needsWrite = true;
+      }
       if (!updated.recommendedCrops && def.recommendedCrops) {
         updated.recommendedCrops = def.recommendedCrops;
         needsWrite = true;
@@ -583,7 +378,7 @@ export function readDb(): DatabaseSchema {
       return updated;
     });
 
-    // Tambahkan titik kabupaten baru (Jembrana & Klungkung) jika belum ada
+    // Tambahkan titik kecamatan baru jika belum ada
     for (const def of DEFAULT_CROP_HEALTH_POINTS) {
       if (!existingIds.has(def.id)) {
         parsed.cropHealthPoints.push(def);

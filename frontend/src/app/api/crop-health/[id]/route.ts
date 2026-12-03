@@ -71,6 +71,8 @@ export async function PUT(
         body.locationName !== undefined
           ? sanitizeServerInput(body.locationName)
           : existing.locationName,
+      district:
+        body.district !== undefined ? sanitizeServerInput(body.district) : existing.district,
       regency: body.regency !== undefined ? sanitizeServerInput(body.regency) : existing.regency,
       commodity:
         body.commodity !== undefined ? sanitizeServerInput(body.commodity) : existing.commodity,

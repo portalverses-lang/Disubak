@@ -31,6 +31,7 @@ import {
   X,
   Sparkles,
   BookOpen,
+  Search,
 } from 'lucide-react';
 import { CropHealthDataType, CropHealthPoint, CropHealthStatus } from '@/types';
 import { buildGoogleMapsPinUrl, formatWhatsAppNumber } from '@/utils/security';
@@ -102,6 +103,8 @@ export default function CropHealthMapPage() {
   const [loading, setLoading] = useState(true);
   const [typeFilter, setTypeFilter] = useState<'ALL' | CropHealthDataType>('ALL');
   const [statusFilter, setStatusFilter] = useState<'ALL' | CropHealthStatus>('ALL');
+  const [regencyFilter, setRegencyFilter] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedPoint, setSelectedPoint] = useState<CropHealthPoint | null>(null);
   const [userLocation, setUserLocation] = useState<UserGpsLocation | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
@@ -136,13 +139,25 @@ export default function CropHealthMapPage() {
     loadPoints();
   }, [loadPoints]);
 
+  const regencyOptions = useMemo(() => {
+    return Array.from(new Set(points.map((p) => p.regency))).sort();
+  }, [points]);
+
   const filteredPoints = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return points.filter((p) => {
       const matchType = typeFilter === 'ALL' || p.dataType === typeFilter;
       const matchStatus = statusFilter === 'ALL' || p.healthStatus === statusFilter;
-      return matchType && matchStatus;
+      const matchRegency = regencyFilter === 'ALL' || p.regency === regencyFilter;
+      const matchQuery =
+        !q ||
+        p.locationName.toLowerCase().includes(q) ||
+        (p.district || '').toLowerCase().includes(q) ||
+        p.regency.toLowerCase().includes(q) ||
+        p.commodity.toLowerCase().includes(q);
+      return matchType && matchStatus && matchRegency && matchQuery;
     });
-  }, [points, typeFilter, statusFilter]);
+  }, [points, typeFilter, statusFilter, regencyFilter, searchQuery]);
 
   // Hitung rangkuman otomatis kondisi lahan dari koordinat GPS pengguna berdasarkan titik terdekat
   const gpsSummary = useMemo(() => {
@@ -452,58 +467,95 @@ export default function CropHealthMapPage() {
             </section>
           )}
 
-          {/* Bar Filter Peta */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">
-                Jenis Data:
-              </span>
-              {(
-                [
-                  { key: 'ALL', label: `Semua (${points.length})` },
-                  {
-                    key: 'puts',
-                    label: `PUTS Tanah (${points.filter((p) => p.dataType === 'puts').length})`,
-                  },
-                  {
-                    key: 'multispectral',
-                    label: `Multispektral (${points.filter((p) => p.dataType === 'multispectral').length})`,
-                  },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setTypeFilter(tab.key)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    typeFilter === tab.key
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-white text-slate-700 border border-emerald-200 hover:bg-emerald-50'
-                  }`}
+          {/* Bar Filter Peta: Pencarian Kecamatan, Kabupaten, Jenis Data & Kondisi */}
+          <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4 space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div className="md:col-span-5 relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Cari kecamatan, subak, atau komoditas (mis: Penebel, Kintamani)..."
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div className="md:col-span-4">
+                <select
+                  value={regencyFilter}
+                  onChange={(e) => setRegencyFilter(e.target.value)}
+                  aria-label="Filter Kabupaten/Kota Bali"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500 cursor-pointer"
                 >
-                  {tab.label}
-                </button>
-              ))}
+                  <option value="ALL">
+                    Semua Kabupaten/Kota ({regencyOptions.length})
+                  </option>
+                  {regencyOptions.map((reg) => (
+                    <option key={reg} value={reg}>
+                      {reg} ({points.filter((p) => p.regency === reg).length} titik)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="md:col-span-3 flex items-center justify-end text-xs font-semibold text-emerald-800">
+                Menampilkan {filteredPoints.length} dari {points.length} titik kecamatan
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">
-                Kondisi:
-              </span>
-              {(['ALL', 'Sehat Optimal', 'Perlu Pemupukan', 'Waspada Hama'] as const).map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => setStatusFilter(st)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    statusFilter === st
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300'
-                  }`}
-                >
-                  {st === 'ALL' ? 'Semua Kondisi' : st}
-                </button>
-              ))}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-emerald-100/80">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">
+                  Jenis Data:
+                </span>
+                {(
+                  [
+                    { key: 'ALL', label: `Semua (${points.length})` },
+                    {
+                      key: 'puts',
+                      label: `PUTS Tanah (${points.filter((p) => p.dataType === 'puts').length})`,
+                    },
+                    {
+                      key: 'multispectral',
+                      label: `Multispektral (${points.filter((p) => p.dataType === 'multispectral').length})`,
+                    },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setTypeFilter(tab.key)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      typeFilter === tab.key
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : 'bg-white text-slate-700 border border-emerald-200 hover:bg-emerald-50'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">
+                  Kondisi:
+                </span>
+                {(['ALL', 'Sehat Optimal', 'Perlu Pemupukan', 'Waspada Hama'] as const).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setStatusFilter(st)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      statusFilter === st
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300'
+                    }`}
+                  >
+                    {st === 'ALL' ? 'Semua Kondisi' : st}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -521,8 +573,8 @@ export default function CropHealthMapPage() {
                 onRequestLocation={handleDetectMyLocation}
               />
 
-              {/* Daftar Cepat Titik di Bawah Peta */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {/* Daftar Cepat Titik Per Kecamatan di Bawah Peta (Scrollable & Ringan) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[300px] overflow-y-auto pr-1">
                 {filteredPoints.map((pt) => {
                   const isSel = activePoint?.id === pt.id;
                   const dotColor =
@@ -561,6 +613,7 @@ export default function CropHealthMapPage() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-extrabold text-slate-900 truncate">
+                          {pt.district ? `${pt.district} — ` : ''}
                           {pt.locationName}
                         </p>
                         <p className="text-[11px] text-slate-500 truncate">
@@ -606,6 +659,12 @@ export default function CropHealthMapPage() {
                             {activePoint.locationName}
                           </h2>
                           <p className="text-xs text-slate-500 mt-0.5">
+                            {activePoint.district ? (
+                              <>
+                                <strong className="text-emerald-700">{activePoint.district}</strong>{' '}
+                                &bull;{' '}
+                              </>
+                            ) : null}
                             {activePoint.regency} &bull; {activePoint.commodity}
                           </p>
                         </div>

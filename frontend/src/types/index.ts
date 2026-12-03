@@ -89,6 +89,7 @@ export interface CropHealthPoint {
   id: string;
   dataType: CropHealthDataType;
   locationName: string;
+  district?: string;
   regency: string;
   commodity: string;
   latitude: number;

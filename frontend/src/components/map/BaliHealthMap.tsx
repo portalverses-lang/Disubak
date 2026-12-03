@@ -92,7 +92,7 @@ function buildHoverTooltipHtml(p: CropHealthPoint): string {
         <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:${c.badgeBg};color:${c.badgeText};border:1px solid ${c.fill}33;">${escapeHtml(p.healthStatus)}</span>
       </div>
       <div style="font-weight:800;font-size:13px;color:#0f172a;line-height:1.25;">${escapeHtml(p.locationName)}</div>
-      <div style="font-size:11px;color:#64748b;margin-top:1px;">${escapeHtml(p.regency)} &bull; ${escapeHtml(p.commodity)}</div>
+      <div style="font-size:11px;color:#64748b;margin-top:1px;">${p.district ? `${escapeHtml(p.district)} &bull; ` : ''}${escapeHtml(p.regency)} &bull; ${escapeHtml(p.commodity)}</div>
       ${metricsHtml}
       ${cropsHtml}
       <div style="margin-top:5px;font-size:11px;line-height:1.35;">

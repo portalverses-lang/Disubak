@@ -53,6 +53,7 @@ export async function POST(request: Request) {
       ? body.dataType
       : 'puts';
     const locationName = sanitizeServerInput(body.locationName);
+    const district = sanitizeServerInput(body.district);
     const regency = sanitizeServerInput(body.regency) || 'Bali';
     const commodity = sanitizeServerInput(body.commodity) || 'Padi Sawah';
     const latitude = Number(body.latitude);
@@ -93,6 +94,7 @@ export async function POST(request: Request) {
       id: `chp-${dataType === 'puts' ? 'puts' : 'ms'}-${crypto.randomUUID().slice(0, 6)}`,
       dataType,
       locationName,
+      district,
       regency,
       commodity,
       latitude,
