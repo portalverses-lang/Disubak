@@ -336,51 +336,51 @@ export default function BaliHealthMap({
   };
 
   return (
-    <div className="relative w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden border border-emerald-200 shadow-inner bg-emerald-50">
+    <div className="relative w-full h-[380px] sm:h-[480px] lg:h-[620px] rounded-2xl overflow-hidden border border-emerald-200 shadow-md shadow-emerald-950/5 bg-emerald-50">
       <div ref={containerRef} className="w-full h-full" />
 
-      {/* Kontrol Gaya Peta, Tombol GPS Saya & Reset Zoom */}
-      <div className="absolute top-3 right-3 z-[400] flex flex-wrap items-center justify-end gap-2">
+      {/* Kontrol Gaya Peta, Tombol GPS Saya & Reset Zoom (Responsif Mobile & Desktop) */}
+      <div className="absolute top-2.5 right-2.5 z-[400] flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 max-w-[calc(100%-56px)]">
         {onRequestLocation && (
           <button
             type="button"
             onClick={onRequestLocation}
             disabled={isLocating}
             title="Deteksi lokasi GPS saya dan rangkum kondisi lahan terdekat"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md cursor-pointer transition-colors disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] sm:text-xs font-bold shadow-md cursor-pointer transition-colors disabled:opacity-60"
           >
             {isLocating ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
               <Navigation className="w-3.5 h-3.5" />
             )}
-            <span>{isLocating ? 'Mencari GPS...' : 'Lokasi Saya'}</span>
+            <span>{isLocating ? 'GPS...' : 'Lokasi Saya'}</span>
           </button>
         )}
 
-        <div className="inline-flex rounded-xl bg-white/95 backdrop-blur-md border border-emerald-200 p-1 shadow-md">
+        <div className="inline-flex rounded-xl bg-white/95 backdrop-blur-md border border-emerald-200 p-0.5 sm:p-1 shadow-md">
           <button
             type="button"
             onClick={() => setMapStyle('hybrid')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer ${
               mapStyle === 'hybrid'
                 ? 'bg-emerald-600 text-white'
                 : 'text-slate-700 hover:bg-emerald-50'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>Satelit</span>
           </button>
           <button
             type="button"
             onClick={() => setMapStyle('street')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer ${
               mapStyle === 'street'
                 ? 'bg-emerald-600 text-white'
                 : 'text-slate-700 hover:bg-emerald-50'
             }`}
           >
-            Peta Jalan
+            Jalan
           </button>
         </div>
 
@@ -388,47 +388,44 @@ export default function BaliHealthMap({
           type="button"
           onClick={handleResetView}
           title="Reset tampilan ke seluruh Pulau Bali"
-          className="p-2 rounded-xl bg-white/95 hover:bg-emerald-50 text-slate-700 border border-emerald-200 shadow-md cursor-pointer transition-colors"
+          className="p-1.5 sm:p-2 rounded-xl bg-white/95 hover:bg-emerald-50 text-slate-700 border border-emerald-200 shadow-md cursor-pointer transition-colors"
         >
-          <RotateCcw className="w-4 h-4" />
+          <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
       </div>
 
-      {/* Legenda Mengambang di Bawah Kiri Peta */}
-      <div className="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur-md border border-emerald-200 rounded-xl px-3.5 py-2 shadow-md text-[11px] font-semibold text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-extrabold inline-flex items-center justify-center">
+      {/* Legenda Ringkas di Bawah Kiri Peta */}
+      <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:right-auto z-[400] bg-white/95 backdrop-blur-md border border-emerald-200 rounded-xl px-3 py-1.5 shadow-md text-[10px] sm:text-[11px] font-semibold text-slate-700 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <span className="inline-flex items-center gap-1">
+          <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 text-white text-[8px] font-extrabold inline-flex items-center justify-center">
             P
           </span>
           PUTS
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-emerald-600 text-white text-[9px] font-extrabold inline-flex items-center justify-center">
+        <span className="inline-flex items-center gap-1">
+          <span className="w-3.5 h-3.5 rounded bg-emerald-600 text-white text-[8px] font-extrabold inline-flex items-center justify-center">
             M
           </span>
           Multispektral
         </span>
-        <span className="text-slate-300">|</span>
+        <span className="text-slate-300 hidden sm:inline">|</span>
         <span className="inline-flex items-center gap-1 text-emerald-700">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+          <span className="w-2 h-2 rounded-full bg-emerald-600" />
           Sehat
         </span>
         <span className="inline-flex items-center gap-1 text-amber-700">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+          <span className="w-2 h-2 rounded-full bg-amber-500" />
           Perlu Pupuk
         </span>
         <span className="inline-flex items-center gap-1 text-rose-700">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-600" />
+          <span className="w-2 h-2 rounded-full bg-rose-600" />
           Waspada Hama
         </span>
         {userLocation && (
-          <>
-            <span className="text-slate-300">|</span>
-            <span className="inline-flex items-center gap-1 text-blue-700">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-              Pin Anda (Bisa Digeser)
-            </span>
-          </>
+          <span className="inline-flex items-center gap-1 text-blue-700">
+            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            Pin Anda
+          </span>
         )}
       </div>
     </div>

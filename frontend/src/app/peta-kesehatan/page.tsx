@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Navbar from '@/components/landing/Navbar';
@@ -40,7 +40,7 @@ import { useGeolocation } from '@/hooks/useGeolocation';
 const BaliHealthMap = dynamic(() => import('@/components/map/BaliHealthMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[460px] sm:h-[540px] rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col items-center justify-center text-emerald-700 gap-3">
+    <div className="w-full h-[380px] sm:h-[480px] lg:h-[620px] rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col items-center justify-center text-emerald-700 gap-3">
       <Loader2 className="w-8 h-8 animate-spin" />
       <span className="text-sm font-semibold">Memuat Peta Satelit Interaktif Bali...</span>
     </div>
@@ -137,6 +137,16 @@ export default function CropHealthMapPage() {
   const [userLocation, setUserLocation] = useState<UserGpsLocation | null>(null);
   const [detectedPlaceName, setDetectedPlaceName] = useState<string | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const detailPanelRef = useRef<HTMLDivElement | null>(null);
+
+  const handleSelectPointFromMap = useCallback((point: CropHealthPoint) => {
+    setSelectedPoint(point);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setTimeout(() => {
+        detailPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+  }, []);
 
   const {
     isLoading: isLocating,
@@ -357,31 +367,31 @@ export default function CropHealthMapPage() {
       <Navbar onOpenBookingModal={() => setIsBookingModalOpen(true)} />
 
       <main className="flex-1 pt-28 pb-20">
-        {/* Header Seksi */}
-        <section className="bg-gradient-to-b from-emerald-50/80 via-emerald-50/30 to-white pb-10 pt-6 border-b border-emerald-100/80">
+        {/* Header Seksi (Ringkas & Bersih untuk Mobile & PC) */}
+        <section className="bg-gradient-to-b from-emerald-50/80 via-emerald-50/30 to-white pb-8 pt-4 sm:pt-6 border-b border-emerald-100/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold uppercase tracking-widest mb-3">
               <Activity className="w-3.5 h-3.5 text-emerald-600" />
-              DiSubak Crop Health Intelligence &bull; Bali Real-Time Map
+              DiSubak Crop Health Intelligence &bull; Bali
             </span>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900">
               Peta Kesehatan Tanaman{' '}
               <span className="text-emerald-600">Wilayah Bali</span>
             </h1>
-            <p className="mt-4 text-slate-600 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
-              Peta interaktif hasil uji kesuburan tanah metode <strong>PUTS</strong> dan{' '}
-              <strong>Multispektral / Indeks Vegetasi</strong>. Arahkan kursor ke titik berwarna
-              untuk melihat info cepat, atau aktifkan <strong>Lokasi GPS Anda</strong> agar sistem
-              merangkum otomatis kondisi tanah, rekomendasi tanaman, dan hama di sekitar Anda.
+            <p className="mt-3 text-slate-600 max-w-2xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
+              Klik atau arahkan kursor ke titik berwarna pada peta untuk melihat data{' '}
+              <strong>PUTS</strong>, <strong>Multispektral</strong>, rekomendasi tanaman &amp;
+              pupuk, atau aktifkan <strong>GPS Anda</strong> untuk rangkuman otomatis kondisi
+              sekitar.
             </p>
 
             {/* Tombol Utama Deteksi GPS Lokasi Saya */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handleDetectMyLocation}
                 disabled={isLocating}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition-all transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-600/25 transition-all transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-60"
               >
                 {isLocating ? (
                   <>
@@ -702,14 +712,14 @@ export default function CropHealthMapPage() {
             </div>
           </div>
 
-          {/* Grid Utama: Peta Satelit Interaktif Bali (Kiri) + Panel Detail Titik (Kanan) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Grid Utama: Peta Satelit Interaktif Bali (Kiri, Sticky di Desktop) + Panel Detail Titik (Kanan) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Peta Interaktif */}
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-3">
               <BaliHealthMap
                 points={filteredPoints}
                 selectedId={activePoint?.id || null}
-                onSelectPoint={setSelectedPoint}
+                onSelectPoint={handleSelectPointFromMap}
                 userLocation={userLocation}
                 onUpdateUserLocation={applyUserLocation}
                 nearestPoint={gpsSummary?.nearestOverall.point || null}
@@ -717,62 +727,18 @@ export default function CropHealthMapPage() {
                 onRequestLocation={handleDetectMyLocation}
               />
 
-              {/* Daftar Cepat Titik Per Kecamatan di Bawah Peta (Scrollable & Ringan) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[300px] overflow-y-auto pr-1">
-                {filteredPoints.map((pt) => {
-                  const isSel = activePoint?.id === pt.id;
-                  const dotColor =
-                    pt.healthStatus === 'Sehat Optimal'
-                      ? 'bg-emerald-600'
-                      : pt.healthStatus === 'Perlu Pemupukan'
-                      ? 'bg-amber-500'
-                      : 'bg-rose-600';
-                  const distLabel = userLocation
-                    ? formatDistance(
-                        haversineKm(
-                          userLocation.latitude,
-                          userLocation.longitude,
-                          pt.latitude,
-                          pt.longitude
-                        )
-                      )
-                    : null;
-                  return (
-                    <button
-                      key={pt.id}
-                      type="button"
-                      onClick={() => setSelectedPoint(pt)}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
-                        isSel
-                          ? 'bg-emerald-50 border-emerald-400 shadow-sm'
-                          : 'bg-white border-slate-200 hover:border-emerald-200 hover:bg-emerald-50/40'
-                      }`}
-                    >
-                      <span
-                        className={`w-7 h-7 shrink-0 ${
-                          pt.dataType === 'multispectral' ? 'rounded-lg' : 'rounded-full'
-                        } ${dotColor} text-white text-xs font-extrabold flex items-center justify-center`}
-                      >
-                        {pt.dataType === 'multispectral' ? 'M' : 'P'}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-extrabold text-slate-900 truncate">
-                          {pt.district ? `${pt.district} — ` : ''}
-                          {pt.locationName}
-                        </p>
-                        <p className="text-[11px] text-slate-500 truncate">
-                          {pt.regency} &bull; {pt.healthStatus}
-                          {distLabel ? ` • ${distLabel}` : ''}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed px-1">
+                * Data referensi awal disusun dari rujukan resmi Kementan RI, Dinas Pertanian Bali,
+                BPS Bali &amp; Universitas Udayana; hasil uji PUTS &amp; citra drone lapangan
+                diperbarui berkala oleh tim <strong>DiSubak</strong>.
+              </p>
             </div>
 
             {/* Panel Detail Titik Terpilih */}
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-emerald-200 shadow-xl shadow-emerald-950/5 p-6 sm:p-7 space-y-5">
+            <div
+              ref={detailPanelRef}
+              className="lg:col-span-5 scroll-mt-24 rounded-3xl bg-white border border-emerald-200 shadow-xl shadow-emerald-950/5 p-5 sm:p-7 space-y-5"
+            >
               {loading ? (
                 <div className="py-16 flex flex-col items-center justify-center text-slate-500 gap-3">
                   <Loader2 className="w-7 h-7 animate-spin text-emerald-600" />
