@@ -17,6 +17,7 @@ import {
   ExternalLink,
   Navigation,
   Bug,
+  Leaf,
 } from 'lucide-react';
 import { CropHealthDataType, CropHealthPoint, CropHealthStatus } from '@/types';
 import { buildGoogleMapsPinUrl, sanitizeClientText, secureFetch } from '@/utils/security';
@@ -88,6 +89,7 @@ export default function CropHealthManagement() {
   const [longitude, setLongitude] = useState('');
   const [healthStatus, setHealthStatus] = useState<CropHealthStatus>('Sehat Optimal');
   const [vulnerablePests, setVulnerablePests] = useState('');
+  const [recommendedCrops, setRecommendedCrops] = useState('');
 
   // PUTS fields
   const [soilPh, setSoilPh] = useState('6.5 (Netral)');
@@ -140,6 +142,7 @@ export default function CropHealthManagement() {
     setLongitude('');
     setHealthStatus('Sehat Optimal');
     setVulnerablePests('');
+    setRecommendedCrops('');
     setSoilPh('6.5 (Netral)');
     setNitrogenLevel('Sedang');
     setPhosphorusLevel('Sedang');
@@ -164,6 +167,7 @@ export default function CropHealthManagement() {
     setLongitude(String(pt.longitude));
     setHealthStatus(pt.healthStatus);
     setVulnerablePests(pt.vulnerablePests || '');
+    setRecommendedCrops(pt.recommendedCrops || '');
     setSoilPh(pt.soilPh || '');
     setNitrogenLevel(pt.nitrogenLevel || 'Sedang');
     setPhosphorusLevel(pt.phosphorusLevel || 'Sedang');
@@ -233,6 +237,7 @@ export default function CropHealthManagement() {
           longitude: lngNum,
           healthStatus,
           vulnerablePests: sanitizeClientText(vulnerablePests),
+          recommendedCrops: sanitizeClientText(recommendedCrops),
           soilPh: sanitizeClientText(soilPh),
           nitrogenLevel,
           phosphorusLevel,
@@ -381,7 +386,7 @@ export default function CropHealthManagement() {
                   <th className="py-4 px-4">pH Tanah</th>
                   <th className="py-4 px-4">N / P / K</th>
                   <th className="py-4 px-4">Rekomendasi Dosis Pupuk</th>
-                  <th className="py-4 px-4">Hama Rentan</th>
+                  <th className="py-4 px-4">Hama &amp; Tanaman</th>
                   <th className="py-4 px-4 text-right">Aksi</th>
                 </tr>
               </thead>
@@ -450,8 +455,13 @@ export default function CropHealthManagement() {
                       <td className="py-4 px-4 align-top max-w-xs text-xs text-slate-700 leading-relaxed">
                         {pt.fertilizerRecommendation || '-'}
                       </td>
-                      <td className="py-4 px-4 align-top max-w-[200px] text-xs text-amber-900 font-medium leading-relaxed">
-                        {pt.vulnerablePests}
+                      <td className="py-4 px-4 align-top max-w-[200px] text-xs space-y-1.5 leading-relaxed">
+                        <div className="text-amber-900 font-medium">{pt.vulnerablePests}</div>
+                        {pt.recommendedCrops && (
+                          <div className="text-teal-800 bg-teal-50/70 border border-teal-100 rounded-lg px-2 py-1 text-[11px]">
+                            <strong>Tanaman:</strong> {pt.recommendedCrops}
+                          </div>
+                        )}
                       </td>
                       <td className="py-4 px-4 align-top text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
@@ -494,7 +504,7 @@ export default function CropHealthManagement() {
                   <th className="py-4 px-4">Luas</th>
                   <th className="py-4 px-4">Usia (HST) &amp; NDVI</th>
                   <th className="py-4 px-4">Foto</th>
-                  <th className="py-4 px-4">Hama Rentan</th>
+                  <th className="py-4 px-4">Hama &amp; Tanaman</th>
                   <th className="py-4 px-4 text-right">Aksi</th>
                 </tr>
               </thead>
@@ -566,8 +576,13 @@ export default function CropHealthManagement() {
                           <span className="text-xs text-slate-400 italic">Tidak ada foto</span>
                         )}
                       </td>
-                      <td className="py-4 px-4 align-top max-w-[200px] text-xs text-amber-900 font-medium leading-relaxed">
-                        {pt.vulnerablePests}
+                      <td className="py-4 px-4 align-top max-w-[200px] text-xs space-y-1.5 leading-relaxed">
+                        <div className="text-amber-900 font-medium">{pt.vulnerablePests}</div>
+                        {pt.recommendedCrops && (
+                          <div className="text-teal-800 bg-teal-50/70 border border-teal-100 rounded-lg px-2 py-1 text-[11px]">
+                            <strong>Tanaman:</strong> {pt.recommendedCrops}
+                          </div>
+                        )}
                       </td>
                       <td className="py-4 px-4 align-top text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
@@ -969,6 +984,21 @@ export default function CropHealthManagement() {
                   onChange={(e) => setFertilizerRecommendation(e.target.value)}
                   placeholder="Contoh: Urea 200 kg/Ha, SP-36 75 kg/Ha, KCl 75 kg/Ha + POC Subak Pro 2 L/Ha via drone."
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 resize-none"
+                />
+              </div>
+
+              {/* Jenis Tanaman Rekomendasi */}
+              <div>
+                <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5">
+                  <Leaf className="w-3.5 h-3.5 text-teal-600" />
+                  Jenis Tanaman Rekomendasi di Daerah Ini
+                </label>
+                <input
+                  type="text"
+                  value={recommendedCrops}
+                  onChange={(e) => setRecommendedCrops(e.target.value)}
+                  placeholder="Contoh: Padi Inpari 32, Padi Merah Jatiluwih, Kopi Arabika, Jeruk Siam, Kedelai"
+                  className="w-full px-4 py-2.5 rounded-xl bg-teal-50/40 focus:bg-white border border-teal-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 

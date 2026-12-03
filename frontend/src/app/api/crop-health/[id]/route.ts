@@ -82,6 +82,10 @@ export async function PUT(
         body.vulnerablePests !== undefined
           ? sanitizeServerInput(body.vulnerablePests)
           : existing.vulnerablePests,
+      recommendedCrops:
+        body.recommendedCrops !== undefined
+          ? sanitizeServerInput(body.recommendedCrops)
+          : existing.recommendedCrops,
       soilPh: body.soilPh !== undefined ? sanitizeServerInput(body.soilPh) : existing.soilPh,
       nitrogenLevel:
         body.nitrogenLevel !== undefined

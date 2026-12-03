@@ -90,6 +90,7 @@ export interface CropHealthPoint {
   longitude: number;
   healthStatus: CropHealthStatus;
   vulnerablePests: string;
+  recommendedCrops?: string;
   // Khusus Data PUTS (Perangkat Uji Tanah Sawah)
   soilPh?: string;
   nitrogenLevel?: NutrientLevel | string;

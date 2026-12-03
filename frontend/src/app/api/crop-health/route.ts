@@ -98,6 +98,7 @@ export async function POST(request: Request) {
       longitude,
       healthStatus,
       vulnerablePests,
+      recommendedCrops: sanitizeServerInput(body.recommendedCrops),
       soilPh: sanitizeServerInput(body.soilPh),
       nitrogenLevel: sanitizeServerInput(body.nitrogenLevel),
       phosphorusLevel: sanitizeServerInput(body.phosphorusLevel),

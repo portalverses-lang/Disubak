@@ -150,6 +150,7 @@ export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
     fertilizerRecommendation:
       'Urea 200 kg/Ha, SP-36 50 kg/Ha, KCl 75 kg/Ha + Pupuk Organik Cair Subak Pro 2 L/Ha via drone sprayer.',
     vulnerablePests: 'Wereng Batang Cokelat (WBC), Penggerek Batang Padi, Tikus Sawah',
+    recommendedCrops: 'Padi Varietas Inpari 32, Padi Merah Jatiluwih, Kedelai (rotasi pasca panen)',
     notes: 'Kondisi kesuburan tanah sangat baik dengan irigasi Subak terjaga.',
     createdAt: '2026-11-28T07:30:00.000Z',
     updatedAt: '2026-11-28T07:30:00.000Z',
@@ -170,6 +171,7 @@ export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
     fertilizerRecommendation:
       'Dolomit 300 kg/Ha untuk menaikkan pH, Urea 250 kg/Ha, KCl 100 kg/Ha, dan semprot nutrisi daun N-K via drone.',
     vulnerablePests: 'Ulat Penggulung Daun, Walang Sangit, Penyakit Blas Daun',
+    recommendedCrops: 'Padi Ciherang / Inpari 32, Jagung Manis, Kacang Tanah',
     notes: 'Defisiensi Nitrogen & Kalium ringan; perlu pemupukan susulan segera.',
     createdAt: '2026-11-29T08:15:00.000Z',
     updatedAt: '2026-11-29T08:15:00.000Z',
@@ -190,6 +192,7 @@ export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
     fertilizerRecommendation:
       'NPK 16-16-16 300 kg/Ha + SP-36 100 kg/Ha + penyemprotan biopestisida nabati & nutrisi Boron via drone.',
     vulnerablePests: 'Penggerek Buah Kopi (PBKo), Kutu Daun Jeruk (Aphids), Lalat Buah',
+    recommendedCrops: 'Kopi Arabika Kintamani, Jeruk Siam Bali, Bawang Merah Dataran Tinggi, Kubis',
     notes: 'Terdeteksi populasi kutu daun meningkat pada blok jeruk dataran tinggi.',
     createdAt: '2026-11-30T09:00:00.000Z',
     updatedAt: '2026-11-30T09:00:00.000Z',
@@ -210,6 +213,7 @@ export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
     fertilizerRecommendation:
       'Kanopi hijau merata (NDVI 0.82). Cukup pemeliharaan Pupuk Organik Cair 1,5 L/Ha pada fase bunting.',
     vulnerablePests: 'Wereng Cokelat, Walang Sangit (waspada menjelang fase masak susu)',
+    recommendedCrops: 'Padi Inpari 32, Padi Hibrida, Semangka / Melon (musim kemarau)',
     notes: 'Citra multispektral menunjukkan pertumbuhan vegetatif sangat seragam.',
     createdAt: '2026-11-29T10:20:00.000Z',
     updatedAt: '2026-11-29T10:20:00.000Z',
@@ -231,6 +235,7 @@ export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
     fertilizerRecommendation:
       'Area lereng timur menunjukkan indeks vegetasi sedang (0.64). Disarankan semprot nutrisi foliar presisi via drone.',
     vulnerablePests: 'Karat Daun Kopi (Hemileia vastatrix), Penggerek Batang, Kutu Putih',
+    recommendedCrops: 'Kopi Robusta Pupuan/Munduk, Cengkeh, Vanili, Padi Lahan Kering',
     notes: 'Pengambilan foto multispektral dilakukan pukul 08.00 WITA saat langit cerah.',
     createdAt: '2026-11-30T08:40:00.000Z',
     updatedAt: '2026-11-30T08:40:00.000Z',
@@ -252,6 +257,7 @@ export const DEFAULT_CROP_HEALTH_POINTS: CropHealthPoint[] = [
     fertilizerRecommendation:
       'Pertumbuhan generatif baik. Rekomendasi penyemprotan kalium cair untuk pengisian malai maksimal.',
     vulnerablePests: 'Burung Pipit, Walang Sangit, Hawar Daun Bakteri (Kresek)',
+    recommendedCrops: 'Padi Lokal Bali, Salak Gula Pasir, Cabai Merah, Kacang Panjang',
     notes: 'Siap koordinasi jadwal panen dan skema Yarnen B2B dengan pengurus Subak Sidemen.',
     createdAt: '2026-12-01T07:50:00.000Z',
     updatedAt: '2026-12-01T07:50:00.000Z',
@@ -459,6 +465,17 @@ export function readDb(): DatabaseSchema {
   if (!Array.isArray(parsed.cropHealthPoints)) {
     parsed.cropHealthPoints = DEFAULT_CROP_HEALTH_POINTS;
     needsWrite = true;
+  } else {
+    const defaultCropMap = new Map(
+      DEFAULT_CROP_HEALTH_POINTS.map((d) => [d.id, d.recommendedCrops || ''])
+    );
+    parsed.cropHealthPoints = parsed.cropHealthPoints.map((pt) => {
+      if (!pt.recommendedCrops && defaultCropMap.has(pt.id)) {
+        needsWrite = true;
+        return { ...pt, recommendedCrops: defaultCropMap.get(pt.id) };
+      }
+      return pt;
+    });
   }
   const normalized: DatabaseSchema = {
     admins: parsed.admins || [],

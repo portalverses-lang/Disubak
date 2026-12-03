@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Navbar from '@/components/landing/Navbar';
 import Footer from '@/components/landing/Footer';
 import BookingModal from '@/components/landing/BookingModal';
+import type { UserGpsLocation } from '@/components/map/BaliHealthMap';
 import {
   MapPin,
   Activity,
@@ -25,9 +26,14 @@ import {
   Camera,
   Calendar,
   Maximize2,
+  Navigation,
+  Leaf,
+  X,
+  Sparkles,
 } from 'lucide-react';
 import { CropHealthDataType, CropHealthPoint, CropHealthStatus } from '@/types';
 import { buildGoogleMapsPinUrl, formatWhatsAppNumber } from '@/utils/security';
+import { useGeolocation } from '@/hooks/useGeolocation';
 
 const BaliHealthMap = dynamic(() => import('@/components/map/BaliHealthMap'), {
   ssr: false,
@@ -38,6 +44,38 @@ const BaliHealthMap = dynamic(() => import('@/components/map/BaliHealthMap'), {
     </div>
   ),
 });
+
+/**
+ * Menghitung jarak garis lurus (Haversine) dalam kilometer antara 2 titik koordinat GPS
+ */
+function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function formatDistance(km: number): string {
+  if (km < 1) return `${Math.round(km * 1000)} meter`;
+  return `${km.toFixed(1)} km`;
+}
+
+function mergeUniqueCsv(values: (string | undefined)[]): string {
+  const set = new Set<string>();
+  values.forEach((v) => {
+    if (!v) return;
+    v.split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .forEach((item) => set.add(item));
+  });
+  return Array.from(set).join(', ');
+}
 
 function getStatusBadge(status: CropHealthStatus) {
   if (status === 'Sehat Optimal') {
@@ -64,7 +102,15 @@ export default function CropHealthMapPage() {
   const [typeFilter, setTypeFilter] = useState<'ALL' | CropHealthDataType>('ALL');
   const [statusFilter, setStatusFilter] = useState<'ALL' | CropHealthStatus>('ALL');
   const [selectedPoint, setSelectedPoint] = useState<CropHealthPoint | null>(null);
+  const [userLocation, setUserLocation] = useState<UserGpsLocation | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
+  const {
+    isLoading: isLocating,
+    error: geoError,
+    getCurrentLocation,
+    clearError: clearGeoError,
+  } = useGeolocation();
 
   const loadPoints = useCallback(async () => {
     try {
@@ -89,11 +135,64 @@ export default function CropHealthMapPage() {
     loadPoints();
   }, [loadPoints]);
 
-  const filteredPoints = points.filter((p) => {
-    const matchType = typeFilter === 'ALL' || p.dataType === typeFilter;
-    const matchStatus = statusFilter === 'ALL' || p.healthStatus === statusFilter;
-    return matchType && matchStatus;
-  });
+  const filteredPoints = useMemo(() => {
+    return points.filter((p) => {
+      const matchType = typeFilter === 'ALL' || p.dataType === typeFilter;
+      const matchStatus = statusFilter === 'ALL' || p.healthStatus === statusFilter;
+      return matchType && matchStatus;
+    });
+  }, [points, typeFilter, statusFilter]);
+
+  // Hitung rangkuman otomatis kondisi lahan dari koordinat GPS pengguna berdasarkan titik terdekat
+  const gpsSummary = useMemo(() => {
+    if (!userLocation || points.length === 0) return null;
+
+    const ranked = points
+      .map((pt) => ({
+        point: pt,
+        distanceKm: haversineKm(
+          userLocation.latitude,
+          userLocation.longitude,
+          pt.latitude,
+          pt.longitude
+        ),
+      }))
+      .sort((a, b) => a.distanceKm - b.distanceKm);
+
+    const nearestOverall = ranked[0];
+    const nearestPuts = ranked.find((r) => r.point.dataType === 'puts') || null;
+    const nearestMs = ranked.find((r) => r.point.dataType === 'multispectral') || null;
+
+    // Ambil hingga 2 titik terdekat (atau dalam radius 20 km) untuk rangkuman tanaman & hama
+    const localCluster = ranked.slice(0, 2);
+    const combinedCrops = mergeUniqueCsv(localCluster.map((r) => r.point.recommendedCrops));
+    const combinedPests = mergeUniqueCsv(localCluster.map((r) => r.point.vulnerablePests));
+
+    // Estimasi status kesehatan berdasarkan titik terdekat
+    const estimatedStatus = nearestOverall.point.healthStatus;
+    const isFarFromCoverage = nearestOverall.distanceKm > 35;
+
+    return {
+      nearestOverall,
+      nearestPuts,
+      nearestMs,
+      combinedCrops,
+      combinedPests,
+      estimatedStatus,
+      isFarFromCoverage,
+    };
+  }, [userLocation, points]);
+
+  const handleDetectMyLocation = () => {
+    clearGeoError();
+    getCurrentLocation((result) => {
+      setUserLocation({
+        latitude: result.latitude,
+        longitude: result.longitude,
+        accuracy: result.accuracy,
+      });
+    });
+  };
 
   const activePoint =
     selectedPoint && filteredPoints.some((p) => p.id === selectedPoint.id)
@@ -121,16 +220,214 @@ export default function CropHealthMapPage() {
               <span className="text-emerald-600">Wilayah Bali</span>
             </h1>
             <p className="mt-4 text-slate-600 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
-              Peta satelit interaktif hasil uji kesuburan tanah metode{' '}
-              <strong>PUTS (Perangkat Uji Tanah Sawah)</strong> dan{' '}
-              <strong>Data Multispektral / Indeks Vegetasi</strong> di Bali. Arahkan kursor ke
-              titik berwarna untuk melihat ringkasan, atau klik titik untuk melihat rekomendasi
-              pemupukan &amp; jenis hama rentan.
+              Peta interaktif hasil uji kesuburan tanah metode <strong>PUTS</strong> dan{' '}
+              <strong>Multispektral / Indeks Vegetasi</strong>. Arahkan kursor ke titik berwarna
+              untuk melihat info cepat, atau aktifkan <strong>Lokasi GPS Anda</strong> agar sistem
+              merangkum otomatis kondisi tanah, rekomendasi tanaman, dan hama di sekitar Anda.
             </p>
+
+            {/* Tombol Utama Deteksi GPS Lokasi Saya */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleDetectMyLocation}
+                disabled={isLocating}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition-all transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-60"
+              >
+                {isLocating ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Mendeteksi Koordinat GPS...</span>
+                  </>
+                ) : (
+                  <>
+                    <Navigation className="w-4 h-4" />
+                    <span>Deteksi Lokasi GPS Saya &amp; Analisis Otomatis</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {geoError && (
+              <div className="mt-4 max-w-xl mx-auto p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center justify-center gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>{geoError}</span>
+              </div>
+            )}
           </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-8">
+          {/* KARTU RANGKUMAN OTOMATIS BERDASARKAN KOORDINAT GPS PENGGUNA */}
+          {userLocation && gpsSummary && (
+            <section
+              aria-label="Rangkuman Otomatis Lokasi GPS Anda"
+              className="rounded-3xl bg-gradient-to-br from-blue-50/90 via-white to-emerald-50/70 border-2 border-blue-200 shadow-lg shadow-blue-950/5 p-6 sm:p-8 space-y-5"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-blue-100">
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Rangkuman Otomatis Koordinat GPS Anda
+                  </span>
+                  <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                    Estimasi Kondisi Lahan di Sekitar Lokasi Anda
+                  </h2>
+                  <p className="text-xs text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-mono font-semibold text-blue-700">
+                      {userLocation.latitude.toFixed(5)}, {userLocation.longitude.toFixed(5)}
+                    </span>
+                    {userLocation.accuracy && <span>(&plusmn;{userLocation.accuracy} m)</span>}
+                    <span>&bull;</span>
+                    <span>
+                      Referensi terdekat:{' '}
+                      <strong className="text-slate-900">
+                        {gpsSummary.nearestOverall.point.locationName}
+                      </strong>{' '}
+                      ({formatDistance(gpsSummary.nearestOverall.distanceKm)})
+                    </span>
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {(() => {
+                    const badge = getStatusBadge(gpsSummary.estimatedStatus);
+                    const StatusIcon = badge.icon;
+                    return (
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border ${badge.pill}`}
+                      >
+                        <StatusIcon className="w-3.5 h-3.5" />
+                        Estimasi: {gpsSummary.estimatedStatus}
+                      </span>
+                    );
+                  })()}
+                  <button
+                    type="button"
+                    onClick={() => setUserLocation(null)}
+                    title="Tutup rangkuman GPS"
+                    className="p-2 rounded-xl bg-white hover:bg-slate-100 text-slate-500 border border-slate-200 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {gpsSummary.isFarFromCoverage && (
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <span>
+                    Koordinat GPS Anda berjarak{' '}
+                    <strong>{formatDistance(gpsSummary.nearestOverall.distanceKm)}</strong> dari
+                    titik pengamatan Bali terdekat. Rangkuman di bawah menggunakan referensi stasiun
+                    terdekat (<strong>{gpsSummary.nearestOverall.point.locationName}</strong>)
+                    sebagai acuan awal.
+                  </span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* 1. Ringkasan Kesuburan Tanah PUTS Terdekat */}
+                <div className="rounded-2xl bg-white border border-emerald-100 p-4 space-y-2 shadow-sm">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                    <FlaskConical className="w-4 h-4 text-emerald-600" />
+                    Estimasi Tanah (PUTS Terdekat)
+                  </h3>
+                  {gpsSummary.nearestPuts ? (
+                    <>
+                      <p className="text-[11px] text-slate-500">
+                        Acuan: {gpsSummary.nearestPuts.point.locationName} (
+                        {formatDistance(gpsSummary.nearestPuts.distanceKm)})
+                      </p>
+                      <div className="grid grid-cols-2 gap-1.5 text-xs pt-1">
+                        <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
+                          <span className="text-slate-500">pH:</span>{' '}
+                          <strong className="text-slate-900">
+                            {gpsSummary.nearestPuts.point.soilPh || '-'}
+                          </strong>
+                        </div>
+                        <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
+                          <span className="text-slate-500">N:</span>{' '}
+                          <strong className="text-emerald-700">
+                            {gpsSummary.nearestPuts.point.nitrogenLevel || '-'}
+                          </strong>
+                        </div>
+                        <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
+                          <span className="text-slate-500">P:</span>{' '}
+                          <strong className="text-emerald-700">
+                            {gpsSummary.nearestPuts.point.phosphorusLevel || '-'}
+                          </strong>
+                        </div>
+                        <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
+                          <span className="text-slate-500">K:</span>{' '}
+                          <strong className="text-emerald-700">
+                            {gpsSummary.nearestPuts.point.potassiumLevel || '-'}
+                          </strong>
+                        </div>
+                      </div>
+                      {gpsSummary.nearestPuts.point.fertilizerRecommendation && (
+                        <p className="text-xs text-slate-600 leading-relaxed pt-1">
+                          <strong>Dosis Pupuk:</strong>{' '}
+                          {gpsSummary.nearestPuts.point.fertilizerRecommendation}
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <p className="text-xs text-slate-500">Belum ada data PUTS di sekitar lokasi.</p>
+                  )}
+                </div>
+
+                {/* 2. Jenis Tanaman Rekomendasi */}
+                <div className="rounded-2xl bg-white border border-emerald-100 p-4 space-y-2 shadow-sm">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                    <Leaf className="w-4 h-4 text-emerald-600" />
+                    Jenis Tanaman Rekomendasi
+                  </h3>
+                  <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                    {gpsSummary.combinedCrops ||
+                      gpsSummary.nearestOverall.point.commodity ||
+                      'Padi Sawah, Palawija'}
+                  </p>
+                  {gpsSummary.nearestMs && (
+                    <div className="pt-2 mt-2 border-t border-emerald-100 text-xs text-slate-600 space-y-0.5">
+                      <span className="font-bold text-emerald-700 block">
+                        Indeks Vegetasi Terdekat ({formatDistance(gpsSummary.nearestMs.distanceKm)}
+                        ):
+                      </span>
+                      <span>
+                        NDVI <strong>{gpsSummary.nearestMs.point.ndviScore || '-'}</strong> &bull;{' '}
+                        {gpsSummary.nearestMs.point.plantAgeHst || '-'} &bull;{' '}
+                        {gpsSummary.nearestMs.point.areaSize || '-'}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. Peringatan Hama Rentan + Aksi */}
+                <div className="rounded-2xl bg-white border border-amber-200 p-4 flex flex-col justify-between gap-3 shadow-sm">
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                      <Bug className="w-4 h-4 text-amber-600" />
+                      Hama Rentan di Sekitar Anda
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                      {gpsSummary.combinedPests || gpsSummary.nearestOverall.point.vulnerablePests}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsBookingModalOpen(true)}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm cursor-pointer transition-colors"
+                  >
+                    <span>Pesan Drone di Lokasi Ini</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* Bar Filter Peta */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4">
             <div className="flex flex-wrap items-center gap-2">
@@ -169,9 +466,7 @@ export default function CropHealthMapPage() {
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">
                 Kondisi:
               </span>
-              {(
-                ['ALL', 'Sehat Optimal', 'Perlu Pemupukan', 'Waspada Hama'] as const
-              ).map((st) => (
+              {(['ALL', 'Sehat Optimal', 'Perlu Pemupukan', 'Waspada Hama'] as const).map((st) => (
                 <button
                   key={st}
                   type="button"
@@ -196,6 +491,10 @@ export default function CropHealthMapPage() {
                 points={filteredPoints}
                 selectedId={activePoint?.id || null}
                 onSelectPoint={setSelectedPoint}
+                userLocation={userLocation}
+                nearestPoint={gpsSummary?.nearestOverall.point || null}
+                isLocating={isLocating}
+                onRequestLocation={handleDetectMyLocation}
               />
 
               {/* Daftar Cepat Titik di Bawah Peta */}
@@ -208,6 +507,16 @@ export default function CropHealthMapPage() {
                       : pt.healthStatus === 'Perlu Pemupukan'
                       ? 'bg-amber-500'
                       : 'bg-rose-600';
+                  const distLabel = userLocation
+                    ? formatDistance(
+                        haversineKm(
+                          userLocation.latitude,
+                          userLocation.longitude,
+                          pt.latitude,
+                          pt.longitude
+                        )
+                      )
+                    : null;
                   return (
                     <button
                       key={pt.id}
@@ -226,12 +535,13 @@ export default function CropHealthMapPage() {
                       >
                         {pt.dataType === 'multispectral' ? 'M' : 'P'}
                       </span>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="text-xs font-extrabold text-slate-900 truncate">
                           {pt.locationName}
                         </p>
                         <p className="text-[11px] text-slate-500 truncate">
                           {pt.regency} &bull; {pt.healthStatus}
+                          {distLabel ? ` • ${distLabel}` : ''}
                         </p>
                       </div>
                     </button>
@@ -372,6 +682,19 @@ export default function CropHealthMapPage() {
                           {activePoint.ndviScore || '-'}
                         </span>
                       </div>
+                    </div>
+                  )}
+
+                  {/* Jenis Tanaman Rekomendasi */}
+                  {activePoint.recommendedCrops && (
+                    <div className="p-4 rounded-2xl bg-teal-50/60 border border-teal-200/80 space-y-1.5">
+                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-teal-900 flex items-center gap-1.5">
+                        <Leaf className="w-4 h-4 text-teal-600" />
+                        Jenis Tanaman Rekomendasi
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-semibold">
+                        {activePoint.recommendedCrops}
+                      </p>
                     </div>
                   )}
 
