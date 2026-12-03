@@ -10,6 +10,7 @@ export interface UserGpsLocation {
   latitude: number;
   longitude: number;
   accuracy: number | null;
+  isManualPin?: boolean;
 }
 
 interface BaliHealthMapProps {
@@ -17,6 +18,7 @@ interface BaliHealthMapProps {
   selectedId: string | null;
   onSelectPoint: (point: CropHealthPoint) => void;
   userLocation?: UserGpsLocation | null;
+  onUpdateUserLocation?: (loc: UserGpsLocation) => void;
   nearestPoint?: CropHealthPoint | null;
   isLocating?: boolean;
   onRequestLocation?: () => void;
@@ -60,46 +62,27 @@ function getMarkerColors(status: CropHealthPoint['healthStatus']) {
   };
 }
 
-function buildHoverTooltipHtml(p: CropHealthPoint): string {
+function buildCompactHoverTooltipHtml(p: CropHealthPoint): string {
   const c = getMarkerColors(p.healthStatus);
-  const typeLabel = p.dataType === 'puts' ? 'PUTS (Kesuburan Tanah)' : 'Multispektral / Vegetasi';
+  const typeLabel = p.dataType === 'puts' ? 'PUTS' : 'Multispektral';
 
-  const metricsHtml =
+  const summaryLine =
     p.dataType === 'puts'
-      ? `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px;font-size:11px;background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;">
-          <div><span style="color:#64748b;">pH:</span> <strong>${escapeHtml(p.soilPh || '-')}</strong></div>
-          <div><span style="color:#64748b;">N:</span> <strong>${escapeHtml(p.nitrogenLevel || '-')}</strong></div>
-          <div><span style="color:#64748b;">P:</span> <strong>${escapeHtml(p.phosphorusLevel || '-')}</strong></div>
-          <div><span style="color:#64748b;">K:</span> <strong>${escapeHtml(p.potassiumLevel || '-')}</strong></div>
-        </div>`
-      : `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px;font-size:11px;background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;">
-          <div><span style="color:#64748b;">Luas:</span> <strong>${escapeHtml(p.areaSize || '-')}</strong></div>
-          <div><span style="color:#64748b;">Usia:</span> <strong>${escapeHtml(p.plantAgeHst || '-')}</strong></div>
-          ${p.ndviScore ? `<div style="grid-column:span 2;"><span style="color:#64748b;">Indeks Vegetasi (NDVI):</span> <strong style="color:#047857;">${escapeHtml(p.ndviScore)}</strong></div>` : ''}
-        </div>`;
-
-  const cropsHtml = p.recommendedCrops
-    ? `<div style="margin-top:5px;font-size:11px;line-height:1.35;">
-        <span style="color:#047857;font-weight:700;">Tanaman Rekomendasi:</span>
-        <span style="color:#334155;">${escapeHtml(p.recommendedCrops)}</span>
-      </div>`
-    : '';
+      ? `pH <strong>${escapeHtml(p.soilPh || '-')}</strong> &bull; N:${escapeHtml(p.nitrogenLevel || '-')} P:${escapeHtml(p.phosphorusLevel || '-')} K:${escapeHtml(p.potassiumLevel || '-')}`
+      : `Luas <strong>${escapeHtml(p.areaSize || '-')}</strong> &bull; ${escapeHtml(p.plantAgeHst || '-')}${p.ndviScore ? ` &bull; NDVI <strong>${escapeHtml(p.ndviScore)}</strong>` : ''}`;
 
   return `
-    <div style="min-width:225px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
-        <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#047857;">${escapeHtml(typeLabel)}</span>
-        <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:${c.badgeBg};color:${c.badgeText};border:1px solid ${c.fill}33;">${escapeHtml(p.healthStatus)}</span>
+    <div style="min-width:205px;max-width:255px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;">
+        <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:#047857;">${escapeHtml(typeLabel)}</span>
+        <span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:${c.badgeBg};color:${c.badgeText};border:1px solid ${c.fill}33;">${escapeHtml(p.healthStatus)}</span>
       </div>
-      <div style="font-weight:800;font-size:13px;color:#0f172a;line-height:1.25;">${escapeHtml(p.locationName)}</div>
-      <div style="font-size:11px;color:#64748b;margin-top:1px;">${p.district ? `${escapeHtml(p.district)} &bull; ` : ''}${escapeHtml(p.regency)} &bull; ${escapeHtml(p.commodity)}</div>
-      ${metricsHtml}
-      ${cropsHtml}
-      <div style="margin-top:5px;font-size:11px;line-height:1.35;">
-        <span style="color:#b45309;font-weight:700;">Hama Rentan:</span>
-        <span style="color:#334155;">${escapeHtml(p.vulnerablePests)}</span>
+      <div style="font-weight:800;font-size:12.5px;color:#0f172a;line-height:1.25;">${escapeHtml(p.locationName)}</div>
+      <div style="font-size:10.5px;color:#64748b;margin-top:1px;">${p.district ? `${escapeHtml(p.district)} &bull; ` : ''}${escapeHtml(p.regency)}</div>
+      <div style="margin-top:5px;font-size:10.5px;background:#f8fafc;padding:4px 7px;border-radius:6px;border:1px solid #e2e8f0;color:#334155;">
+        ${summaryLine}
       </div>
-      <div style="margin-top:6px;font-size:10px;color:#059669;font-weight:600;">Klik titik untuk detail lengkap &rarr;</div>
+      <div style="margin-top:4px;font-size:10px;color:#059669;font-weight:700;">Klik titik untuk detail lengkap &rarr;</div>
     </div>
   `;
 }
@@ -109,6 +92,7 @@ export default function BaliHealthMap({
   selectedId,
   onSelectPoint,
   userLocation = null,
+  onUpdateUserLocation,
   nearestPoint = null,
   isLocating = false,
   onRequestLocation,
@@ -118,6 +102,7 @@ export default function BaliHealthMap({
   const tileGroupRef = useRef<L.LayerGroup | null>(null);
   const markerGroupRef = useRef<L.LayerGroup | null>(null);
   const userLayerRef = useRef<L.LayerGroup | null>(null);
+  const lastFlyKeyRef = useRef<string>('');
   const [mapStyle, setMapStyle] = useState<MapStyle>('hybrid');
 
   // Inisialisasi peta Leaflet sekali
@@ -178,7 +163,7 @@ export default function BaliHealthMap({
     }
   }, [mapStyle]);
 
-  // Render marker titik data berwarna & tooltip hover interaktif
+  // Render marker titik data berwarna & tooltip anti-terpotong
   useEffect(() => {
     const markerGroup = markerGroupRef.current;
     const map = mapRef.current;
@@ -210,14 +195,42 @@ export default function BaliHealthMap({
 
       const marker = L.marker([point.latitude, point.longitude], { icon });
 
-      marker.bindTooltip(buildHoverTooltipHtml(point), {
-        direction: 'top',
-        offset: [0, -14],
-        opacity: 1,
-        className: 'disubak-map-tooltip',
+      // Tentukan arah tooltip secara dinamis saat mouseover agar TIDAK pernah terpotong di tepi atas/kanan/kiri peta
+      marker.on('mouseover', () => {
+        const ptPx = map.latLngToContainerPoint([point.latitude, point.longitude]);
+        const mapSize = map.getSize();
+
+        let direction: L.Direction = 'top';
+        let offset: L.PointExpression = [0, -14];
+
+        if (ptPx.y < 190) {
+          direction = 'bottom';
+          offset = [0, 14];
+        } else if (ptPx.x < 160) {
+          direction = 'right';
+          offset = [14, 0];
+        } else if (ptPx.x > mapSize.x - 160) {
+          direction = 'left';
+          offset = [-14, 0];
+        }
+
+        marker.unbindTooltip();
+        marker
+          .bindTooltip(buildCompactHoverTooltipHtml(point), {
+            direction,
+            offset,
+            opacity: 1,
+            className: 'disubak-map-tooltip',
+          })
+          .openTooltip();
+      });
+
+      marker.on('mouseout', () => {
+        marker.closeTooltip();
       });
 
       marker.on('click', () => {
+        marker.closeTooltip();
         onSelectPoint(point);
         map.flyTo([point.latitude, point.longitude], Math.max(map.getZoom(), 12), {
           duration: 0.65,
@@ -228,7 +241,7 @@ export default function BaliHealthMap({
     });
   }, [points, selectedId, onSelectPoint]);
 
-  // Render marker GPS lokasi pengguna (titik biru ala Google Maps + garis ke referensi terdekat)
+  // Render marker GPS pengguna (bisa digeser/drag untuk presisi sawah yang tepat!)
   useEffect(() => {
     const userLayer = userLayerRef.current;
     const map = mapRef.current;
@@ -237,20 +250,18 @@ export default function BaliHealthMap({
     userLayer.clearLayers();
     if (!userLocation) return;
 
-    const { latitude, longitude, accuracy } = userLocation;
+    const { latitude, longitude, accuracy, isManualPin } = userLocation;
 
-    // Lingkaran radius akurasi GPS halus
-    if (accuracy && accuracy > 0) {
+    if (accuracy && accuracy > 0 && !isManualPin) {
       L.circle([latitude, longitude], {
-        radius: Math.min(accuracy, 1500),
+        radius: Math.min(accuracy, 1200),
         color: '#2563eb',
         weight: 1.5,
         fillColor: '#3b82f6',
-        fillOpacity: 0.14,
+        fillOpacity: 0.12,
       }).addTo(userLayer);
     }
 
-    // Garis putus-putus ke titik referensi pengamatan terdekat
     if (nearestPoint) {
       L.polyline(
         [
@@ -268,35 +279,57 @@ export default function BaliHealthMap({
 
     const userIcon = L.divIcon({
       html: `
-        <div style="position:relative;width:20px;height:20px;display:flex;align-items:center;justify-content:center;">
+        <div style="position:relative;width:22px;height:22px;display:flex;align-items:center;justify-content:center;cursor:grab;">
           <span style="position:absolute;inset:-8px;border-radius:999px;background:rgba(37,99,235,0.28);"></span>
-          <span style="position:relative;width:16px;height:16px;border-radius:999px;background:#2563eb;border:3px solid #ffffff;box-shadow:0 2px 10px rgba(37,99,235,0.6);"></span>
+          <span style="position:relative;width:18px;height:18px;border-radius:999px;background:#2563eb;border:3px solid #ffffff;box-shadow:0 2px 10px rgba(37,99,235,0.65);"></span>
         </div>
       `,
       className: 'disubak-user-gps-marker',
-      iconSize: [20, 20],
-      iconAnchor: [10, 10],
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
     });
 
-    const userMarker = L.marker([latitude, longitude], { icon: userIcon, zIndexOffset: 1000 });
+    const userMarker = L.marker([latitude, longitude], {
+      icon: userIcon,
+      draggable: true,
+      zIndexOffset: 1000,
+    });
+
     userMarker.bindTooltip(
-      `<div style="font-size:12px;">
-        <div style="font-weight:800;color:#1d4ed8;">Posisi GPS Anda</div>
-        <div style="font-family:monospace;font-size:11px;color:#334155;margin-top:2px;">${latitude.toFixed(5)}, ${longitude.toFixed(5)}</div>
-        ${accuracy ? `<div style="font-size:10px;color:#64748b;margin-top:2px;">Akurasi GPS ±${accuracy} meter</div>` : ''}
+      `<div style="font-size:11.5px;">
+        <div style="font-weight:800;color:#1d4ed8;">${isManualPin ? 'Pin Lokasi Lahan Anda' : 'Posisi GPS Anda'}</div>
+        <div style="font-family:monospace;font-size:10.5px;color:#334155;margin-top:2px;">${latitude.toFixed(5)}, ${longitude.toFixed(5)}</div>
+        <div style="font-size:10px;color:#059669;margin-top:3px;font-weight:600;">Geser pin biru ini ke petak sawah Anda agar lebih akurat</div>
       </div>`,
       {
-        direction: 'top',
-        offset: [0, -12],
+        direction: 'bottom',
+        offset: [0, 14],
         opacity: 1,
         className: 'disubak-map-tooltip',
       }
     );
+
+    userMarker.on('dragend', () => {
+      const pos = userMarker.getLatLng();
+      if (onUpdateUserLocation) {
+        onUpdateUserLocation({
+          latitude: Number(pos.lat.toFixed(6)),
+          longitude: Number(pos.lng.toFixed(6)),
+          accuracy: 5,
+          isManualPin: true,
+        });
+      }
+    });
+
     userMarker.addTo(userLayer);
 
-    // Fokus peta ke lokasi pengguna (atau muat pengguna + titik terdekat jika dekat)
-    map.flyTo([latitude, longitude], 12, { duration: 0.8 });
-  }, [userLocation, nearestPoint]);
+    // Hanya flyTo saat lokasi GPS pertama kali terdeteksi (bukan setiap drag kecil)
+    const flyKey = `${isManualPin ? 'manual' : 'gps'}-${latitude.toFixed(3)}-${longitude.toFixed(3)}`;
+    if (!isManualPin && lastFlyKeyRef.current !== flyKey) {
+      lastFlyKeyRef.current = flyKey;
+      map.flyTo([latitude, longitude], 12, { duration: 0.75 });
+    }
+  }, [userLocation, nearestPoint, onUpdateUserLocation]);
 
   const handleResetView = () => {
     mapRef.current?.flyTo(BALI_CENTER, BALI_DEFAULT_ZOOM, { duration: 0.7 });
@@ -393,7 +426,7 @@ export default function BaliHealthMap({
             <span className="text-slate-300">|</span>
             <span className="inline-flex items-center gap-1 text-blue-700">
               <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-              GPS Anda
+              Pin Anda (Bisa Digeser)
             </span>
           </>
         )}

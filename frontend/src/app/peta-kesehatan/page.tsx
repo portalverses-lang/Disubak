@@ -79,6 +79,34 @@ function mergeUniqueCsv(values: (string | undefined)[]): string {
   return Array.from(set).join(', ');
 }
 
+function parseNumericPh(raw?: string): number | null {
+  if (!raw) return null;
+  const m = raw.replace(',', '.').match(/\d+(\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+
+function nutrientToScore(val?: string): number | null {
+  const v = (val || '').toLowerCase();
+  if (v.includes('rendah')) return 1;
+  if (v.includes('sedang')) return 2;
+  if (v.includes('tinggi')) return 3;
+  return null;
+}
+
+function scoreToNutrient(score: number | null): string {
+  if (score === null) return '-';
+  if (score < 1.5) return 'Rendah';
+  if (score < 2.5) return 'Sedang';
+  return 'Tinggi';
+}
+
+function phLabel(ph: number): string {
+  if (ph < 5.5) return `${ph.toFixed(1)} (Masam)`;
+  if (ph < 6.0) return `${ph.toFixed(1)} (Agak Masam)`;
+  if (ph <= 7.0) return `${ph.toFixed(1)} (Netral)`;
+  return `${ph.toFixed(1)} (Agak Basa)`;
+}
+
 function getStatusBadge(status: CropHealthStatus) {
   if (status === 'Sehat Optimal') {
     return {
@@ -107,6 +135,7 @@ export default function CropHealthMapPage() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedPoint, setSelectedPoint] = useState<CropHealthPoint | null>(null);
   const [userLocation, setUserLocation] = useState<UserGpsLocation | null>(null);
+  const [detectedPlaceName, setDetectedPlaceName] = useState<string | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
   const {
@@ -159,7 +188,37 @@ export default function CropHealthMapPage() {
     });
   }, [points, typeFilter, statusFilter, regencyFilter, searchQuery]);
 
-  // Hitung rangkuman otomatis kondisi lahan dari koordinat GPS pengguna berdasarkan titik terdekat
+  // Reverse geocoding ringan untuk menampilkan nama Desa / Kecamatan / Kabupaten dari pin GPS
+  useEffect(() => {
+    if (!userLocation) {
+      setDetectedPlaceName(null);
+      return;
+    }
+    const controller = new AbortController();
+    fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${userLocation.latitude}&lon=${userLocation.longitude}&accept-language=id`,
+      { signal: controller.signal }
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.address) return;
+        const a = data.address;
+        const parts = [
+          a.village || a.suburb || a.hamlet,
+          a.municipality || a.city_district || a.town,
+          a.county || a.city || a.state_district,
+        ].filter(Boolean);
+        if (parts.length > 0) {
+          setDetectedPlaceName(parts.join(', '));
+        }
+      })
+      .catch(() => {
+        // silent fallback if offline/rate-limited
+      });
+    return () => controller.abort();
+  }, [userLocation]);
+
+  // Hitung rangkuman otomatis kondisi lahan menggunakan Inverse-Distance Weighting (IDW) dari titik terdekat
   const gpsSummary = useMemo(() => {
     if (!userLocation || points.length === 0) return null;
 
@@ -176,36 +235,110 @@ export default function CropHealthMapPage() {
       .sort((a, b) => a.distanceKm - b.distanceKm);
 
     const nearestOverall = ranked[0];
-    const nearestPuts = ranked.find((r) => r.point.dataType === 'puts') || null;
-    const nearestMs = ranked.find((r) => r.point.dataType === 'multispectral') || null;
+    const putsRanked = ranked.filter((r) => r.point.dataType === 'puts');
+    const msRanked = ranked.filter((r) => r.point.dataType === 'multispectral');
+    const nearestPuts = putsRanked[0] || null;
+    const nearestMs = msRanked[0] || null;
 
-    // Ambil hingga 2 titik terdekat (atau dalam radius 20 km) untuk rangkuman tanaman & hama
-    const localCluster = ranked.slice(0, 2);
+    // Interpolasi IDW (Inverse Distance Weighting) dari maks 3 titik PUTS terdekat (dalam 25 km, atau 3 terdekat)
+    const putsSample = putsRanked.slice(0, 3);
+    let phNumSum = 0;
+    let phW = 0;
+    let nSum = 0;
+    let nW = 0;
+    let pSum = 0;
+    let pW = 0;
+    let kSum = 0;
+    let kW = 0;
+
+    putsSample.forEach(({ point, distanceKm }) => {
+      const w = 1 / Math.pow(distanceKm + 0.5, 2);
+      const ph = parseNumericPh(point.soilPh);
+      if (ph !== null) {
+        phNumSum += ph * w;
+        phW += w;
+      }
+      const ns = nutrientToScore(point.nitrogenLevel);
+      if (ns !== null) {
+        nSum += ns * w;
+        nW += w;
+      }
+      const ps = nutrientToScore(point.phosphorusLevel);
+      if (ps !== null) {
+        pSum += ps * w;
+        pW += w;
+      }
+      const ks = nutrientToScore(point.potassiumLevel);
+      if (ks !== null) {
+        kSum += ks * w;
+        kW += w;
+      }
+    });
+
+    const estimatedPh = phW > 0 ? phLabel(phNumSum / phW) : nearestPuts?.point.soilPh || '-';
+    const estimatedN = nW > 0 ? scoreToNutrient(nSum / nW) : nearestPuts?.point.nitrogenLevel || '-';
+    const estimatedP = pW > 0 ? scoreToNutrient(pSum / pW) : nearestPuts?.point.phosphorusLevel || '-';
+    const estimatedK = kW > 0 ? scoreToNutrient(kSum / kW) : nearestPuts?.point.potassiumLevel || '-';
+
+    // Hanya gabungkan tanaman & hama dari titik yang benar-benar dekat (<= 12 km), jika tidak ada pakai 1 terdekat saja
+    const closeCluster = ranked.filter((r) => r.distanceKm <= 12).slice(0, 2);
+    const localCluster = closeCluster.length > 0 ? closeCluster : [nearestOverall];
     const combinedCrops = mergeUniqueCsv(localCluster.map((r) => r.point.recommendedCrops));
     const combinedPests = mergeUniqueCsv(localCluster.map((r) => r.point.vulnerablePests));
 
-    // Estimasi status kesehatan berdasarkan titik terdekat
-    const estimatedStatus = nearestOverall.point.healthStatus;
-    const isFarFromCoverage = nearestOverall.distanceKm > 35;
+    // Tingkat akurasi estimasi berdasarkan jarak ke titik terdekat
+    const d0 = nearestOverall.distanceKm;
+    const confidence =
+      d0 <= 3
+        ? { label: 'Akurasi Tinggi (< 3 km)', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' }
+        : d0 <= 10
+        ? { label: 'Akurasi Sedang (Interpolasi 3–10 km)', color: 'bg-sky-100 text-sky-800 border-sky-200' }
+        : { label: 'Estimasi Awal (> 10 km)', color: 'bg-amber-100 text-amber-800 border-amber-200' };
 
     return {
       nearestOverall,
       nearestPuts,
       nearestMs,
+      top3Refs: ranked.slice(0, 3),
+      estimatedPh,
+      estimatedN,
+      estimatedP,
+      estimatedK,
       combinedCrops,
       combinedPests,
-      estimatedStatus,
-      isFarFromCoverage,
+      estimatedStatus: nearestOverall.point.healthStatus,
+      confidence,
+      isFarFromCoverage: d0 > 35,
     };
   }, [userLocation, points]);
+
+  const applyUserLocation = useCallback(
+    (loc: UserGpsLocation) => {
+      setUserLocation(loc);
+      if (points.length > 0) {
+        let best = points[0];
+        let bestDist = Infinity;
+        for (const pt of points) {
+          const d = haversineKm(loc.latitude, loc.longitude, pt.latitude, pt.longitude);
+          if (d < bestDist) {
+            bestDist = d;
+            best = pt;
+          }
+        }
+        setSelectedPoint(best);
+      }
+    },
+    [points]
+  );
 
   const handleDetectMyLocation = () => {
     clearGeoError();
     getCurrentLocation((result) => {
-      setUserLocation({
+      applyUserLocation({
         latitude: result.latitude,
         longitude: result.longitude,
         accuracy: result.accuracy,
+        isManualPin: false,
       });
     });
   };
@@ -282,26 +415,43 @@ export default function CropHealthMapPage() {
             >
               <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-blue-100">
                 <div className="space-y-1">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Rangkuman Otomatis Koordinat GPS Anda
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      Rangkuman Otomatis (Interpolasi IDW)
+                    </span>
+                    <span
+                      className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold border ${gpsSummary.confidence.color}`}
+                    >
+                      {gpsSummary.confidence.label}
+                    </span>
+                  </div>
                   <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
-                    Estimasi Kondisi Lahan di Sekitar Lokasi Anda
+                    {detectedPlaceName
+                      ? `Kondisi Lahan Sekitar ${detectedPlaceName}`
+                      : 'Estimasi Kondisi Lahan di Sekitar Lokasi Anda'}
                   </h2>
                   <p className="text-xs text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-mono font-semibold text-blue-700">
                       {userLocation.latitude.toFixed(5)}, {userLocation.longitude.toFixed(5)}
                     </span>
-                    {userLocation.accuracy && <span>(&plusmn;{userLocation.accuracy} m)</span>}
+                    {userLocation.accuracy && !userLocation.isManualPin && (
+                      <span>(&plusmn;{userLocation.accuracy} m)</span>
+                    )}
                     <span>&bull;</span>
                     <span>
-                      Referensi terdekat:{' '}
+                      Terdekat:{' '}
                       <strong className="text-slate-900">
+                        {gpsSummary.nearestOverall.point.district
+                          ? `${gpsSummary.nearestOverall.point.district} — `
+                          : ''}
                         {gpsSummary.nearestOverall.point.locationName}
                       </strong>{' '}
                       ({formatDistance(gpsSummary.nearestOverall.distanceKm)})
                     </span>
+                  </p>
+                  <p className="text-[11px] text-blue-700 font-medium">
+                    Tip: Jika GPS laptop/Wi-Fi sedikit bergeser, <strong>geser pin biru di peta</strong> tepat ke petak sawah Anda agar rangkuman makin presisi.
                   </p>
                 </div>
 
@@ -352,33 +502,26 @@ export default function CropHealthMapPage() {
                   {gpsSummary.nearestPuts ? (
                     <>
                       <p className="text-[11px] text-slate-500">
-                        Acuan: {gpsSummary.nearestPuts.point.locationName} (
+                        Interpolasi tertimbang 3 titik PUTS terdekat (utama:{' '}
+                        {gpsSummary.nearestPuts.point.district || gpsSummary.nearestPuts.point.locationName},{' '}
                         {formatDistance(gpsSummary.nearestPuts.distanceKm)})
                       </p>
                       <div className="grid grid-cols-2 gap-1.5 text-xs pt-1">
                         <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
                           <span className="text-slate-500">pH:</span>{' '}
-                          <strong className="text-slate-900">
-                            {gpsSummary.nearestPuts.point.soilPh || '-'}
-                          </strong>
+                          <strong className="text-slate-900">{gpsSummary.estimatedPh}</strong>
                         </div>
                         <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
                           <span className="text-slate-500">N:</span>{' '}
-                          <strong className="text-emerald-700">
-                            {gpsSummary.nearestPuts.point.nitrogenLevel || '-'}
-                          </strong>
+                          <strong className="text-emerald-700">{gpsSummary.estimatedN}</strong>
                         </div>
                         <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
                           <span className="text-slate-500">P:</span>{' '}
-                          <strong className="text-emerald-700">
-                            {gpsSummary.nearestPuts.point.phosphorusLevel || '-'}
-                          </strong>
+                          <strong className="text-emerald-700">{gpsSummary.estimatedP}</strong>
                         </div>
                         <div className="bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
                           <span className="text-slate-500">K:</span>{' '}
-                          <strong className="text-emerald-700">
-                            {gpsSummary.nearestPuts.point.potassiumLevel || '-'}
-                          </strong>
+                          <strong className="text-emerald-700">{gpsSummary.estimatedK}</strong>
                         </div>
                       </div>
                       {gpsSummary.nearestPuts.point.fertilizerRecommendation && (
@@ -568,6 +711,7 @@ export default function CropHealthMapPage() {
                 selectedId={activePoint?.id || null}
                 onSelectPoint={setSelectedPoint}
                 userLocation={userLocation}
+                onUpdateUserLocation={applyUserLocation}
                 nearestPoint={gpsSummary?.nearestOverall.point || null}
                 isLocating={isLocating}
                 onRequestLocation={handleDetectMyLocation}
