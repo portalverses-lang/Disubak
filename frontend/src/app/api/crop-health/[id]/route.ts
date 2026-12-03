@@ -4,6 +4,7 @@ import {
   readDb,
   sanitizeImageUrl,
   sanitizeServerInput,
+  sanitizeSources,
   validateCsrfRequest,
   writeDb,
 } from '@/lib/serverStore';
@@ -86,6 +87,8 @@ export async function PUT(
         body.recommendedCrops !== undefined
           ? sanitizeServerInput(body.recommendedCrops)
           : existing.recommendedCrops,
+      sources:
+        body.sources !== undefined ? sanitizeSources(body.sources) : existing.sources,
       soilPh: body.soilPh !== undefined ? sanitizeServerInput(body.soilPh) : existing.soilPh,
       nitrogenLevel:
         body.nitrogenLevel !== undefined

@@ -18,8 +18,9 @@ import {
   Navigation,
   Bug,
   Leaf,
+  Link2,
 } from 'lucide-react';
-import { CropHealthDataType, CropHealthPoint, CropHealthStatus } from '@/types';
+import { CropHealthDataType, CropHealthPoint, CropHealthStatus, DataSourceRef } from '@/types';
 import { buildGoogleMapsPinUrl, sanitizeClientText, secureFetch } from '@/utils/security';
 import { useGeolocation } from '@/hooks/useGeolocation';
 
@@ -90,6 +91,7 @@ export default function CropHealthManagement() {
   const [healthStatus, setHealthStatus] = useState<CropHealthStatus>('Sehat Optimal');
   const [vulnerablePests, setVulnerablePests] = useState('');
   const [recommendedCrops, setRecommendedCrops] = useState('');
+  const [sources, setSources] = useState<DataSourceRef[]>([]);
 
   // PUTS fields
   const [soilPh, setSoilPh] = useState('6.5 (Netral)');
@@ -143,6 +145,7 @@ export default function CropHealthManagement() {
     setHealthStatus('Sehat Optimal');
     setVulnerablePests('');
     setRecommendedCrops('');
+    setSources([{ label: '', url: '' }]);
     setSoilPh('6.5 (Netral)');
     setNitrogenLevel('Sedang');
     setPhosphorusLevel('Sedang');
@@ -168,6 +171,7 @@ export default function CropHealthManagement() {
     setHealthStatus(pt.healthStatus);
     setVulnerablePests(pt.vulnerablePests || '');
     setRecommendedCrops(pt.recommendedCrops || '');
+    setSources(pt.sources && pt.sources.length > 0 ? pt.sources : [{ label: '', url: '' }]);
     setSoilPh(pt.soilPh || '');
     setNitrogenLevel(pt.nitrogenLevel || 'Sedang');
     setPhosphorusLevel(pt.phosphorusLevel || 'Sedang');
@@ -238,6 +242,12 @@ export default function CropHealthManagement() {
           healthStatus,
           vulnerablePests: sanitizeClientText(vulnerablePests),
           recommendedCrops: sanitizeClientText(recommendedCrops),
+          sources: sources
+            .map((s) => ({
+              label: sanitizeClientText(s.label),
+              url: s.url.trim(),
+            }))
+            .filter((s) => s.label && /^https?:\/\//i.test(s.url)),
           soilPh: sanitizeClientText(soilPh),
           nitrogenLevel,
           phosphorusLevel,
@@ -1031,6 +1041,71 @@ export default function CropHealthManagement() {
                   placeholder="Catatan tambahan kondisi irigasi, cuaca, atau jadwal panen..."
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500"
                 />
+              </div>
+
+              {/* Sumber Informasi / Link Referensi */}
+              <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                    <Link2 className="w-3.5 h-3.5 text-emerald-600" />
+                    Sumber Informasi &amp; Link Referensi
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setSources((prev) => [...prev, { label: '', url: '' }])}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Tambah Sumber</span>
+                  </button>
+                </div>
+
+                <div className="space-y-2">
+                  {sources.map((src, idx) => (
+                    <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                      <input
+                        type="text"
+                        value={src.label}
+                        onChange={(e) =>
+                          setSources((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, label: e.target.value } : item
+                            )
+                          )
+                        }
+                        placeholder="Nama sumber (mis: Permentan 13/2022)"
+                        className="sm:col-span-5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
+                      />
+                      <input
+                        type="url"
+                        value={src.url}
+                        onChange={(e) =>
+                          setSources((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, url: e.target.value } : item
+                            )
+                          )
+                        }
+                        placeholder="https://..."
+                        className="sm:col-span-6 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSources((prev) =>
+                            prev.length > 1
+                              ? prev.filter((_, i) => i !== idx)
+                              : [{ label: '', url: '' }]
+                          )
+                        }
+                        aria-label="Hapus sumber"
+                        className="sm:col-span-1 p-2 rounded-xl bg-white hover:bg-red-50 text-red-500 border border-slate-200 hover:border-red-200 flex items-center justify-center cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="pt-4 flex items-center justify-end gap-3 border-t border-emerald-100">

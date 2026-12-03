@@ -80,6 +80,11 @@ export type CropHealthStatus = 'Sehat Optimal' | 'Perlu Pemupukan' | 'Waspada Ha
 
 export type NutrientLevel = 'Rendah' | 'Sedang' | 'Tinggi';
 
+export interface DataSourceRef {
+  label: string;
+  url: string;
+}
+
 export interface CropHealthPoint {
   id: string;
   dataType: CropHealthDataType;
@@ -91,6 +96,7 @@ export interface CropHealthPoint {
   healthStatus: CropHealthStatus;
   vulnerablePests: string;
   recommendedCrops?: string;
+  sources?: DataSourceRef[];
   // Khusus Data PUTS (Perangkat Uji Tanah Sawah)
   soilPh?: string;
   nitrogenLevel?: NutrientLevel | string;

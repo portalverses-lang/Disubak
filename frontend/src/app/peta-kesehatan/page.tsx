@@ -30,6 +30,7 @@ import {
   Leaf,
   X,
   Sparkles,
+  BookOpen,
 } from 'lucide-react';
 import { CropHealthDataType, CropHealthPoint, CropHealthStatus } from '@/types';
 import { buildGoogleMapsPinUrl, formatWhatsAppNumber } from '@/utils/security';
@@ -425,6 +426,29 @@ export default function CropHealthMapPage() {
                   </button>
                 </div>
               </div>
+
+              {/* Link Sumber Referensi Rangkuman GPS */}
+              {gpsSummary.nearestOverall.point.sources &&
+                gpsSummary.nearestOverall.point.sources.length > 0 && (
+                  <div className="pt-3 border-t border-blue-100 flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="font-bold text-slate-600 inline-flex items-center gap-1">
+                      <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
+                      Sumber acuan terdekat:
+                    </span>
+                    {gpsSummary.nearestOverall.point.sources.map((src, i) => (
+                      <a
+                        key={`${src.url}-${i}`}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold transition-colors"
+                      >
+                        <span className="truncate max-w-[220px]">{src.label}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0 text-emerald-600" />
+                      </a>
+                    ))}
+                  </div>
+                )}
             </section>
           )}
 
@@ -727,6 +751,31 @@ export default function CropHealthMapPage() {
                       <strong className="text-slate-700">Catatan Lapangan:</strong>{' '}
                       {activePoint.notes}
                     </p>
+                  )}
+
+                  {/* Sumber Informasi & Referensi Terpercaya */}
+                  {activePoint.sources && activePoint.sources.length > 0 && (
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                      <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                        <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
+                        Sumber Informasi &amp; Referensi ({activePoint.sources.length})
+                      </h4>
+                      <ul className="space-y-1.5">
+                        {activePoint.sources.map((src, idx) => (
+                          <li key={`${src.url}-${idx}`}>
+                            <a
+                              href={src.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs text-slate-700 hover:text-emerald-800 font-medium transition-colors"
+                            >
+                              <span className="truncate">{src.label}</span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-emerald-600 opacity-75 group-hover:opacity-100" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
 
                   {/* CTA Aksi */}

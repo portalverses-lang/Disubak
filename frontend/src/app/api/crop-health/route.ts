@@ -5,6 +5,7 @@ import {
   readDb,
   sanitizeImageUrl,
   sanitizeServerInput,
+  sanitizeSources,
   validateCsrfRequest,
   writeDb,
 } from '@/lib/serverStore';
@@ -99,6 +100,7 @@ export async function POST(request: Request) {
       healthStatus,
       vulnerablePests,
       recommendedCrops: sanitizeServerInput(body.recommendedCrops),
+      sources: sanitizeSources(body.sources),
       soilPh: sanitizeServerInput(body.soilPh),
       nitrogenLevel: sanitizeServerInput(body.nitrogenLevel),
       phosphorusLevel: sanitizeServerInput(body.phosphorusLevel),
