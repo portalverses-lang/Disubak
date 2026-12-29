@@ -1,5 +1,7 @@
 # Disubak — Aplikasi Web Pemesanan Sewa Drone Penyemprotan Lahan Pertanian
 
+**Live Production:** [https://disubak.portaluniverses.com](https://disubak.portaluniverses.com) | **Organization:** [PortalVerses](https://portaluniverses.com) | **License:** [MIT](LICENSE)
+
 Aplikasi web full-stack modern (Frontend Next.js + Tailwind CSS & Backend Node.js/Express + PostgreSQL) untuk layanan pemesanan penyemprotan lahan pertanian menggunakan drone presisi tinggi (*Agricultural Drone Spraying Service*).
 
 ---
@@ -98,4 +100,10 @@ Browser modern (**Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge**
 2. Domain produksi yang menggunakan protokol **HTTPS (`https://`)** dengan sertifikat SSL/TLS yang valid.
 
 Jika di-hosting menggunakan `http://` biasa, browser secara otomatis akan memblokir permintaan lokasi dengan kode error `PERMISSION_DENIED`. Gunakan konfigurasi Nginx pada [`deploy/nginx-https.conf`](deploy/nginx-https.conf) bersama sertifikat **Let's Encrypt (Certbot)** atau **Cloudflare SSL (Full Strict)** saat mempublikasikan aplikasi ke server produksi.
+
+---
+
+## 4. Lisensi
+
+Proyek ini dirilis di bawah lisensi [MIT License](LICENSE).
 
